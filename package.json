@@ -4,12 +4,16 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
+		"tail": "bunx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/style.css --watch",
 		"watch": "bun --watch index.ts",
+		"hot": "bun --hot index.ts",
 		"typecheck": "bun check"
 	},
 	"devDependencies": {
+		"@tailwindcss/cli": "^4.3.5",
 		"@types/bun": "^1.4.5",
-		"@types/express": "^5.0.6"
+		"@types/express": "^5.0.6",
+		"tailwindcss": "^4.3.5"
 	},
 	"peerDependencies": {
 		"typescript": "^7"

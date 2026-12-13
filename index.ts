@@ -6,10 +6,14 @@ import { productRouter } from './routes/products'
 const PORT: number = 3000
 export const app: Express = express()
 
+app.use(express.static('public'))
 app.set('view engine', 'ejs')
 
 app.use('/products', productRouter)
 
+app.use('/', (req, res) => {
+	res.redirect('/products')
+})
 app.use(
 	'/{*wildcard}',
 	(_req: Request, res: Response<{ message: string }>): void => {
