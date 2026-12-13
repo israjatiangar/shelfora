@@ -9,13 +9,14 @@ let base: string
 beforeAll(() => {
 	server = app.listen(3001)
 	const { port } = server.address() as { port: number }
-	base = `http://localhost:${port}`
+	base = `http://localhost:${port}/products`
 })
 afterAll(() => {
 	server.close()
 })
 
 describe(`GET /`, () => {
+	// #region Check Boolean Value
 	repeat(5, () => {
 		const status = Math.random() >= 0.5
 		it(`expects products matching inStock=${status}`, async () => {
@@ -25,16 +26,16 @@ describe(`GET /`, () => {
 			expect(body.every(product => product.inStock === status)).toBe(true)
 		})
 	})
-})
+	// #endregion
 
-describe(`GET /`, () => {
-	const someText = () => {
+	// #region CheckBadArguments
+	function randomText() {
 		const garbage = crypto.randomUUID().split('-').join('')
 		const start = Math.floor(Math.random() * (garbage.length - 4))
 		return garbage.slice(start, start + 5)
 	}
 
-	const badArgs = [someText(), 0, 1, 82093, {}, '']
+	const badArgs = [randomText(), 0, 1, 82093, {}, [], '']
 	badArgs.forEach(item => inStockwithBadParam(String(item)))
 
 	function inStockwithBadParam(arg: any) {
@@ -45,4 +46,5 @@ describe(`GET /`, () => {
 			expect(Object.keys(body).includes('message')).toBe(true)
 		})
 	}
+	// #endregion
 })
