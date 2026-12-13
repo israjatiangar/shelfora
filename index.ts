@@ -8,7 +8,7 @@ export const app: Express = express()
 
 type ProductQuery = {
 	category?: string
-	inStock?: 'true' | 'false'
+	inStock?: string
 	minPrice?: string
 	maxPrice?: string
 }
@@ -19,15 +19,23 @@ app.get('/', (req: Request<{}, unknown, {}, ProductQuery>, res: Response) => {
 	const { category, inStock, minPrice, maxPrice } = req.query
 	let data: Product[] = products
 
-	if (category) {
+	if (category !== undefined) {
 		data = data.filter(product =>
 			product.category.some(
 				item => item.toLowerCase() === category?.toLowerCase()
 			)
 		)
 	}
-	if (inStock) {
-		data = data.filter(product => product.inStock === JSON.parse(inStock))
+	if (inStock !== undefined) {
+		if (inStock !== 'true' && inStock !== 'false') {
+			res.status(400).send({
+				message:
+					'Invalid Argument: inStack Parameter can only be true or False',
+			})
+		}
+		data = data.filter(
+			product => product.inStock === Boolean(inStock === 'true')
+		)
 	}
 	if (minPrice) {
 		data = data.filter(product => product.price >= JSON.parse(minPrice))
