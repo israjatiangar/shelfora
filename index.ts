@@ -11,9 +11,10 @@ app.set('view engine', 'ejs')
 
 app.use('/products', productRouter)
 
-app.use('/', (req, res) => {
+app.use('/', (_req, res) => {
 	res.redirect('/products')
 })
+
 app.use(
 	'/{*wildcard}',
 	(_req: Request, res: Response<{ message: string }>): void => {

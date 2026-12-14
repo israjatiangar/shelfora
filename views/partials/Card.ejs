@@ -1,0 +1,45 @@
+<article
+	class="card bg-base-100 border-base-200 border shadow-sm transition-all duration-300 hover:shadow-lg">
+	<figure class="relative px-4 pt-4">
+		<img
+			src="<%= locals.image_url%>"
+			alt="<%= locals.name %>"
+			class="rounded-field aspect-square object-cover" />
+	</figure>
+	<div class="card-body p-5">
+		<div class="flex items-start justify-between gap-2">
+			<h2 class="card-title line-clamp-1 text-base"><%= locals.name%></h2>
+			<% if (locals.rating) { %>
+			<span class="badge badge-sm badge-neutral shrink-0">
+				★ <%= locals.rating %>
+			</span>
+			<% } %>
+		</div>
+
+		<p class="text-base-content/70 line-clamp-2 min-h-10 text-sm">
+			<%= locals.description || 'No description available.' %>
+		</p>
+
+		<div class="mt-2 flex flex-wrap gap-1">
+			<% (locals.category || []).forEach(cat => { %>
+			<span
+				class="badge badge-sm badge-ghost text-[10px] tracking-widest uppercase">
+				<%= cat %>
+			</span>
+			<% }) %>
+		</div>
+
+		<div class="mt-4 flex items-center justify-between">
+			<span class="text-lg font-bold">
+				$<%= locals.price.toFixed(2) %>
+			</span>
+			<div class="card-actions">
+				<a
+					href="/products/<%= locals.id%>"
+					class="btn btn-sm btn-primary">
+					View
+				</a>
+			</div>
+		</div>
+	</div>
+</article>

@@ -9,7 +9,10 @@ type ProductQuery = {
 }
 
 export const getProducts = {
-	byQuery: (req: Request<{}, unknown, {}, ProductQuery>, res: Response) => {
+	byQuery: (
+		req: Request<{}, unknown, {}, ProductQuery>,
+		res: Response<Product[] | { message: string }>
+	) => {
 		const { category, inStock, minPrice, maxPrice } = req.query
 		let data: Product[] = products
 
@@ -22,7 +25,7 @@ export const getProducts = {
 		}
 		if (inStock !== undefined) {
 			if (inStock !== 'true' && inStock !== 'false') {
-				res.status(400).send({
+				res.status(400).json({
 					message:
 						'Invalid Argument: inStack Parameter can only be true or False',
 				})
@@ -41,23 +44,44 @@ export const getProducts = {
 		if (data.length <= 0) {
 			res
 				.status(404)
-				.send({ message: 'No product found matching that parameter' })
-			return
+				.json({ message: 'No product found matching that parameter' })
 		}
-		res.render('products', { title: 'Products', data })
+
+		res.format({
+			json: () => res.json(data),
+			html: () => res.render('products', { title: 'Products', data }),
+			default: () =>
+				res
+					.status(406)
+					.json({ message: 'Supported Formats: text/html, application/json' }),
+		})
 	},
 	byID: (
 		req: Request<{ id: string }>,
 		res: Response<Product | { message: string }>
-	): void => {
+	) => {
 		const { id } = req.params
 		const data = products.find(item => item.id.toString() === id)
+		const related = products.filter(product =>
+			product.category.some(category => data?.category.includes(category))
+		)
 
 		if (!data) {
-			res.status(404).send({ message: 'No product found matching that id' })
-			return
+			res.status(404).json({ message: 'No product found matching that id' })
 		}
 
-		res.send(data)
+		res.format({
+			json: () => res.json(data),
+			html: () =>
+				res.render('products/id', {
+					title: `${data?.name} Products`,
+					data,
+					related,
+				}),
+			default: () =>
+				res
+					.status(406)
+					.json({ message: 'Supported Formats: text/html, application/json' }),
+		})
 	},
 }
