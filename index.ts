@@ -10,12 +10,11 @@ app.use(express.static('public'))
 app.set('view engine', 'ejs')
 
 app.use('/products', productRouter)
-
-app.use('/', (_req, res) => {
+app.get('/', (_req, res) => {
 	res.redirect('/products')
 })
 
-app.use(
+app.get(
 	'/{*wildcard}',
 	(_req: Request, res: Response<{ message: string }>): void => {
 		res.status(404).json({ message: '404 Not Found' })

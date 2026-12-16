@@ -7,7 +7,8 @@
 		"tail": "bunx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/style.css --watch",
 		"watch": "bun --watch index.ts",
 		"hot": "bun --hot index.ts",
-		"typecheck": "bun check"
+		"typecheck": "bun check",
+		"test": "bun test tests/"
 	},
 	"devDependencies": {
 		"@tailwindcss/cli": "^4.3.5",

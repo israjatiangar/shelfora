@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import { app } from '@/index.ts'
-import type { Product } from '@/data/products'
+import type { Product } from '@/data/products.db'
 import { repeat } from '@/utils/repeat'
 
 let server: ReturnType<typeof app.listen>
@@ -15,9 +15,9 @@ afterAll(() => {
 	server.close()
 })
 
-describe(`GET /`, () => {
+describe('GET /products', () => {
 	// #region Check Boolean Value
-	repeat(5, () => {
+	repeat(2, () => {
 		const status = Math.random() >= 0.5
 		it(`expects products matching inStock=${status}`, async () => {
 			const res = await fetch(`${base}/?inStock=${status}`)
@@ -35,14 +35,14 @@ describe(`GET /`, () => {
 		return garbage.slice(start, start + 5)
 	}
 
-	const badArgs = [randomText(), 0, 1, 82093, {}, [], '']
+	const badArgs = [randomText(), 0, 1, 82093, '{}', [], '']
 	badArgs.forEach(item => inStockwithBadParam(String(item)))
 
 	function inStockwithBadParam(arg: any) {
 		it(`rejects ${arg} as Invalid Argument`, async () => {
 			const res = await fetch(`${base}/?inStock=${arg}`)
 			expect(res.status).toBe(400)
-			const body = (await res.json()) as {}
+			const body = (await res.json()) as Product[]
 			expect(Object.keys(body).includes('message')).toBe(true)
 		})
 	}

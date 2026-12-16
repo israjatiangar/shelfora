@@ -9,7 +9,7 @@ export type Product = {
 	inStock: boolean
 }
 
-export const products: Product[] = [
+export const products:  Product[] = [
 	{
 		id: 1,
 		name: 'Wireless Mouse',

@@ -1,4 +1,4 @@
-import { products, type Product } from '@/data/products'
+import { products, type Product } from '@/data/products.db'
 import type { Request, Response } from 'express'
 
 type ProductQuery = {
@@ -13,6 +13,7 @@ export const getProducts = {
 		req: Request<{}, unknown, {}, ProductQuery>,
 		res: Response<Product[] | { message: string }>
 	) => {
+		res.vary
 		const { category, inStock, minPrice, maxPrice } = req.query
 		let data: Product[] = products
 
@@ -35,16 +36,10 @@ export const getProducts = {
 			)
 		}
 		if (minPrice) {
-			data = data.filter(product => product.price >= JSON.parse(minPrice))
+			data = data.filter(product => product.price > Number(minPrice))
 		}
 		if (maxPrice) {
-			data = data.filter(product => product.price <= JSON.parse(maxPrice))
-		}
-
-		if (data.length <= 0) {
-			res
-				.status(404)
-				.json({ message: 'No product found matching that parameter' })
+			data = data.filter(product => product.price < Number(maxPrice))
 		}
 
 		res.format({
