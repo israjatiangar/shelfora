@@ -1,0 +1,95 @@
+<%- include('../../partials/Header')%>
+<main class="mx-auto max-w-3xl px-4 py-8">
+	<header class="mb-8">
+		<h1 class="text-3xl font-bold tracking-tight">Add New Product</h1>
+		<p class="text-base-content/60">
+			Fill in the details to list a new product in the store.
+		</p>
+	</header>
+
+	<form
+		class="bg-base-100 border-base-200 grid grid-cols-1 gap-6 rounded-2xl border p-6 shadow-sm md:grid-cols-2 md:p-8"
+		action="/products/add"
+		method="post">
+		<fieldset class="fieldset col-span-full">
+			<legend class="fieldset-legend font-bold">Product Name</legend>
+			<input
+				id="name"
+				name="name"
+				type="text"
+				class="input w-full"
+				placeholder="e.g., Premium Wireless Headphones"
+				required />
+		</fieldset>
+
+		<fieldset class="fieldset">
+			<legend class="fieldset-legend font-bold">Image URL</legend>
+			<input
+				id="Image"
+				name="image_url"
+				type="url"
+				class="input w-full"
+				placeholder="https://images.unsplash.com/..."
+				required />
+		</fieldset>
+
+		<fieldset class="fieldset">
+			<legend class="fieldset-legend font-bold">Price ($)</legend>
+			<input
+				id="Price"
+				name="price"
+				type="number"
+				step="0.01"
+				class="input w-full"
+				placeholder="0.00"
+				required />
+		</fieldset>
+
+		<fieldset class="fieldset col-span-full">
+			<legend class="fieldset-legend font-bold">Categories</legend>
+			<input
+				id="Category"
+				type="text"
+				class="input w-full"
+				name="category"
+				placeholder="electronics, accessories, home"
+				required />
+			<p class="fieldset-label text-xs opacity-60">
+				Separate multiple categories with commas.
+			</p>
+		</fieldset>
+
+		<fieldset class="fieldset col-span-full">
+			<legend class="fieldset-legend font-bold">
+				Product Description
+			</legend>
+			<textarea
+				id="Description"
+				name="description"
+				class="textarea h-32 w-full resize-none"
+				placeholder="Provide a detailed description of your product..."></textarea>
+		</fieldset>
+
+		<fieldset
+			class="fieldset bg-base-200 col-span-full flex flex-row items-center gap-4 rounded-lg p-4">
+			<input
+				id="InStock"
+				name="inStock"
+				type="checkbox"
+				checked="checked"
+				class="toggle toggle-primary"
+				required />
+			<label for="InStock" class="label cursor-pointer font-medium"
+				>Product is currently in stock</label
+			>
+		</fieldset>
+
+		<div class="col-span-full mt-4 flex gap-4">
+			<button type="submit" class="btn btn-primary flex-1">
+				Save Product
+			</button>
+			<button type="reset" class="btn btn-ghost">Revert Changes</button>
+		</div>
+	</form>
+</main>
+<%- include('../../partials/Footer')%>

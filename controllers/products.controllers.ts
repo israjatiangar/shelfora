@@ -80,3 +80,48 @@ export const getProducts = {
 		})
 	},
 }
+export const postProducts = {
+	add: function (req: Request, res: Response) {
+		console.log(req.body)
+		if (!req.body) return
+		const {
+			name,
+			price,
+			image_url,
+			description,
+			category,
+			inStock,
+		}: {
+			name: string
+			price: number
+			image_url: string
+			description: string
+			category: string
+			inStock: string
+		} = req.body
+		if (name === '' || price <= 0 || Number.isNaN(price) || category === '')
+			return
+		const categories: Array<string> = category
+			?.split(',')
+			.map(item => item.toLowerCase().trim())
+			.filter(item => item !== '')
+		const product = {
+			id: products.length + 1,
+			name,
+			image_url,
+			description,
+			rating: 0,
+			category: categories,
+			price,
+			inStock: inStock === 'on',
+		}
+		products.push(product)
+		console.log(products[products.length - 1])
+		console.log(product)
+
+		res.format({
+			json: () => res.json({ message: 'product successfully added' }),
+			html: () => res.redirect('/products'),
+		})
+	},
+}
