@@ -1,4 +1,7 @@
-import { getProducts, postProducts } from '@/controllers/products.controllers'
+import {
+	getProducts,
+	postProducts,
+} from '@/controllers/products.controllers.ts'
 import express, { type Router } from 'express'
 
 export const productRouter: Router = express.Router()

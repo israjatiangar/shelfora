@@ -1,7 +1,8 @@
+import type { Product } from '@/data/products.db'
 import { getDB } from '@/utils/db.utils'
-import { ObjectId } from 'mongodb'
+import { ObjectId, type WithId } from 'mongodb'
 
-export class products {
+export class Home {
 	_id?: ObjectId
 	constructor(
 		public name: string,
@@ -19,7 +20,14 @@ export class products {
 	}
 
 	async save() {
-		const database = await getDB()
-		return database.collection('products').insertOne(this)
+		const db = await getDB()
+		return db.collection('products').insertOne(this)
+	}
+
+	static async fetchAll() {
+		const db = await getDB()
+		return db.collection('products').find().toArray() as Promise<
+			WithId<Product>[]
+		>
 	}
 }

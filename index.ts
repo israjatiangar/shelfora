@@ -1,8 +1,8 @@
 import express from 'express'
 import type { Express, Request, Response } from 'express'
 
-import { productRouter } from './routes/products.routes'
-// import { connect } from './utils/db.utils'
+import { productRouter } from '#/routes/products.routes.ts'
+import { connect } from '#/utils/db.utils.ts'
 
 const PORT: number = 3000
 export const app: Express = express()
@@ -20,8 +20,8 @@ app.get(
 	}
 )
 
-// connect(client => {
-app.listen(PORT, (): void => {
-	console.log(`Server Started at http://localhost:${PORT}`)
+await connect(() => {
+	app.listen(PORT, (): void => {
+		console.log(`Server Started at http://localhost:${PORT}`)
+	})
 })
-// })

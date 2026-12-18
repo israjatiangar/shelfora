@@ -5,7 +5,7 @@
 	"private": true,
 	"scripts": {
 		"tail": "bunx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/style.css --watch",
-		"watch": "bun --watch index.ts",
+		"watch": "node --watch index.ts",
 		"hot": "bun --hot index.ts",
 		"typecheck": "bun check",
 		"test": "bun test tests/"
@@ -22,6 +22,7 @@
 	},
 	"dependencies": {
 		"ejs": "^7.0.2",
-		"express": "^5.3.0"
+		"express": "^5.3.0",
+		"mongodb": "^7.10.0"
 	}
 }

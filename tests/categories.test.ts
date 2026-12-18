@@ -6,11 +6,12 @@ import { repeat } from '@/utils/repeat'
 let server: ReturnType<typeof app.listen>
 let base: string
 
-beforeAll(() => {
+beforeAll(async () => {
 	server = app.listen(3001)
 	const { port } = server.address() as { port: number }
 	base = `http://localhost:${port}/products`
 })
+
 afterAll(() => {
 	server.close()
 })
@@ -25,7 +26,7 @@ const Category = [
 	'empty',
 ] as const
 
-describe('GET /products', () => {
+describe('GET /products', async() => {
 	repeat(5, () => {
 		const category = Category[Math.floor(Math.random() * Category.length)] ?? ''
 		it(`expects products with ${category} as category`, async () => {

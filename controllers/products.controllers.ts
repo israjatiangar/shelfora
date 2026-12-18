@@ -1,4 +1,5 @@
-import { products, type Product } from '@/data/products.db'
+import { type Product } from '@/data/products.db.ts'
+import { Home } from '@/models'
 import type { Request, Response } from 'express'
 
 type ProductQuery = {
@@ -9,13 +10,13 @@ type ProductQuery = {
 }
 
 export const getProducts = {
-	byQuery: (
+	byQuery: async (
 		req: Request<{}, unknown, {}, ProductQuery>,
 		res: Response<Product[] | { message: string }>
 	) => {
 		res.vary
 		const { category, inStock, minPrice, maxPrice } = req.query
-		let data: Product[] = products
+		let data: Product[] = await Home.fetchAll()
 
 		if (category !== undefined) {
 			data = data.filter(product =>
@@ -51,14 +52,18 @@ export const getProducts = {
 					.json({ message: 'Supported Formats: text/html, application/json' }),
 		})
 	},
-	byID: (
+	byID: async (
 		req: Request<{ id: string }>,
 		res: Response<Product | { message: string }>
 	) => {
 		const { id } = req.params
-		const data = products.find(item => item.id.toString() === id)
+		const products = await Home.fetchAll()
+		const data = products.find(item => item._id.toString() === id)
 		const related = products.filter(product =>
-			product.category.some(category => data?.category.includes(category))
+			product.category.some(
+				category =>
+					data?.category.includes(category) && product._id !== data._id
+			)
 		)
 
 		if (!data) {
@@ -105,19 +110,22 @@ export const postProducts = {
 			?.split(',')
 			.map(item => item.toLowerCase().trim())
 			.filter(item => item !== '')
-		const product = {
-			id: products.length + 1,
+
+		const newProduct = new Home(
 			name,
 			image_url,
 			description,
-			rating: 0,
-			category: categories,
+			0,
+			categories,
 			price,
-			inStock: inStock === 'on',
-		}
-		products.push(product)
-		console.log(products[products.length - 1])
-		console.log(product)
+			inStock === 'on'
+		)
+
+		newProduct.save()
+
+		// products.push(product)
+		// console.log(products[products.length - 1])
+		// console.log(product)
 
 		res.format({
 			json: () => res.json({ message: 'product successfully added' }),
