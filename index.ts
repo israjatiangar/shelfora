@@ -1,8 +1,8 @@
 import express from 'express'
 import type { Express, Request, Response } from 'express'
 
-import { productRouter } from '#/routes/products.routes.ts'
-import { connect } from '#/utils/db.utils.ts'
+import { productRouter } from '@/routes/products.routes'
+import { connect } from '@/utils/db.utils'
 
 const PORT: number = 3000
 export const app: Express = express()
