@@ -1,4 +1,4 @@
-# Shelfora - Node.js + Express REST API Learning Project
+# Shelfora - Node.js + Express REST API
 
 A REST API for a small e-commerce store, built with Node.js and Express to
 practice backend fundamentals: routing, middleware, query filtering, and
@@ -18,13 +18,12 @@ request's Accept header.
 
 ## Tech Stack
 
-- **Node.js (via Bun runtime):** Core backend model and Node-compatible APIs;
-  run with Bun for native TypeScript execution, package management, and
-  `bun:test`.
-- **Express:** HTTP routing and middleware layer.
-- **EJS:** Server-side HTML templates for lightweight views without heavy
-  frontend setup.
-- **MongoDB:** Database for product data (via the official driver).
+- Node + Express: REST API routing, middleware, and content negotiation
+  (HTML/JSON)
+- MongoDB: Product data via the official driver
+- EJS: Server-rendered HTML views
+- Bun: Dev/test runtime used to execute TypeScript, install packages, and run
+  tests
 
 ## API Endpoints
 
@@ -32,7 +31,7 @@ request's Accept header.
   - /: redirects to /Products
   - /products: serves list of all products,
     - ? : You can do queries here to filter products such as(category,inStock,
-      minPrice, masPrice)
+      minPrice, maxPrice)
     - /:id : serves a specific product depending on id
 - POST:
   - /products/add: you can use this route to add products via JSON, or
@@ -47,3 +46,9 @@ bun install
 bun run dev
 bun test
 ```
+
+---
+
+Made with :heart: by [Rajat Iangar](https://github.com/israjatiangar)
+
+`🤖 used for frontend/ejs, git commit message and to draft this README`
