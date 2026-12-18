@@ -46,15 +46,16 @@ export async function getProductDetails(
 	const { id } = req.params
 	const products = await Home.fetchAll()
 	const data = products.find(item => item._id.toString() === id)
+
+	if (!data) {
+		res.status(404).json({ message: 'No product found matching that id' })
+	}
+
 	const related = products.filter(product =>
 		product.category.some(
 			category => data?.category.includes(category) && product._id !== data._id
 		)
 	)
-
-	if (!data) {
-		res.status(404).json({ message: 'No product found matching that id' })
-	}
 
 	res.format({
 		json: () => res.json(data),

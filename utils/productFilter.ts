@@ -1,5 +1,4 @@
-import { MaxKey, type WithId } from 'mongodb'
-
+import type { WithId } from 'mongodb'
 import type { Product } from '@/data/products.db'
 
 function badQuery(msg: string) {

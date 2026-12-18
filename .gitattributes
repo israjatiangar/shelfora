@@ -1,0 +1,2 @@
+#to ignore style.css i.e. Tailwind generated css in github stats
+public/css/style.css linguist-generated
