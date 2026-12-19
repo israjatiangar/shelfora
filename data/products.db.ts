@@ -1,17 +1,5 @@
-export type Product = {
-	id: number
-	name: string
-	image_url: string
-	description?: string
-	rating?: number
-	category: string[]
-	price: number
-	inStock: boolean
-}
-
 export const products: Product[] = [
 	{
-		id: 1,
 		name: 'Wireless Mouse',
 		image_url:
 			'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=900&auto=format&fit=crop&q=85',
@@ -22,7 +10,6 @@ export const products: Product[] = [
 		inStock: true,
 	},
 	{
-		id: 2,
 		name: 'Mechanical Keyboard',
 		image_url:
 			'https://images.unsplash.com/photo-1595225476474-87563907a212?w=900&auto=format&fit=crop&q=85',
@@ -33,7 +20,6 @@ export const products: Product[] = [
 		inStock: false,
 	},
 	{
-		id: 3,
 		name: 'Stainless Steel Water Bottle',
 		image_url:
 			'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=900&auto=format&fit=crop&q=85',
@@ -44,7 +30,6 @@ export const products: Product[] = [
 		inStock: true,
 	},
 	{
-		id: 4,
 		name: 'Running Shoes',
 		image_url:
 			'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&auto=format&fit=crop&q=85',
@@ -55,7 +40,6 @@ export const products: Product[] = [
 		inStock: true,
 	},
 	{
-		id: 5,
 		name: 'Desk Lamp',
 		image_url:
 			'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&auto=format&fit=crop&q=85',
@@ -65,7 +49,6 @@ export const products: Product[] = [
 		inStock: false,
 	},
 	{
-		id: 6,
 		name: 'Yoga Mat',
 		image_url:
 			'https://images.unsplash.com/photo-1592432678016-e910b452f9a2?w=900&auto=format&fit=crop&q=85',
@@ -75,7 +58,6 @@ export const products: Product[] = [
 		inStock: true,
 	},
 	{
-		id: 7,
 		name: 'Noise-Cancelling Headphones',
 		image_url:
 			'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&auto=format&fit=crop&q=85',
@@ -86,7 +68,6 @@ export const products: Product[] = [
 		inStock: true,
 	},
 	{
-		id: 8,
 		name: 'Camping Backpack',
 		image_url:
 			'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&auto=format&fit=crop&q=85',

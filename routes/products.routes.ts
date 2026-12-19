@@ -1,6 +1,11 @@
 import express, { type Router } from 'express'
 
-import { addProduct } from '@/controllers/admin.products'
+import {
+	deleteProduct,
+	getAddProducts,
+	getAdmin,
+	postAddProduct,
+} from '@/controllers/admin.products'
 import {
 	getProductDetails,
 	getProductswithQuery,
@@ -11,9 +16,8 @@ productRouter.use(express.urlencoded({ extended: true }))
 productRouter.use(express.json())
 
 productRouter.get('/', getProductswithQuery)
-productRouter
-	.route('/add')
-	.get((_req, res) => res.render('products/add'))
-	.post(addProduct)
+productRouter.get('/admin', getAdmin)
+productRouter.route('/add').get(getAddProducts).post(postAddProduct)
+productRouter.post('/delete', deleteProduct)
 
 productRouter.route('/:id').get(getProductDetails)

@@ -1,28 +1,15 @@
-import type { WithId } from 'mongodb'
-import type { Product } from '@/data/products.db'
-
 function badQuery(msg: string) {
 	throw new Error(msg)
 }
 
 export function productFilter(
-	data: WithId<Product>[],
-	{
-		inStock,
-		category,
-		minPrice,
-		maxPrice,
-	}: {
-		inStock?: string
-		category?: string
-		minPrice?: string
-		maxPrice?: string
-	}
-): WithId<Product>[] {
+	data: ProductWithID[],
+	{ inStock, category, minPrice, maxPrice }: GetProduct
+): ProductWithID[] {
 	if (category !== undefined) {
 		data = data.filter(product =>
 			product.category.some(
-				item => item.toLowerCase() === category?.toLowerCase()
+				item => item.toLowerCase() === category.toLowerCase()
 			)
 		)
 	}

@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import { app } from '@/index.ts'
-import type { Product } from '@/data/products.db'
 import { repeat } from '@/utils/repeat'
 
 let server: ReturnType<typeof app.listen>

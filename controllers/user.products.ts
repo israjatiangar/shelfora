@@ -1,32 +1,23 @@
 import type { Request, Response } from 'express'
 
-import { type Product } from '@/data/products.db.ts'
 import { Home } from '@/models'
 import { productFilter } from '@/utils/productFilter'
-import type { WithId } from 'mongodb'
 import { tryCatch } from '@/utils/tryCatch'
 
-type ProductQuery = {
-	category?: string
-	inStock?: string
-	minPrice?: string
-	maxPrice?: string
-}
-
 export async function getProductswithQuery(
-	req: Request<never, never, never, ProductQuery>,
-	res: Response<Product[] | { message: string }>
+	req: Request<never, never, never, GetProduct>,
+	res: Response<ProductWithID[] | { message: string }>
 ) {
-	const { category, inStock, minPrice, maxPrice } = req.query
-	const data: WithId<Product>[] = await Home.fetchAll()
+	const productQuery = req.query
+	const data: ProductWithID[] = await Home.fetchAll()
 
-	const [filteredData, filterError] = tryCatch<WithId<Product>[]>(() =>
-		productFilter(data, { inStock, category, minPrice, maxPrice })
+	const [filteredData, filterError] = tryCatch<ProductWithID[]>(() =>
+		productFilter(data, productQuery)
 	)
 
 	if (filterError !== null) {
 		res.status(400).json({ message: filterError.message })
-		return
+		return null
 	}
 
 	res.format({
@@ -42,7 +33,7 @@ export async function getProductswithQuery(
 
 export async function getProductDetails(
 	req: Request<{ id: string }>,
-	res: Response<Product | { message: string }>
+	res: Response<ProductWithID | { message: string }>
 ) {
 	const { id } = req.params
 	const products = await Home.fetchAll()
@@ -50,6 +41,7 @@ export async function getProductDetails(
 
 	if (!data) {
 		res.status(404).json({ message: 'No product found matching that id' })
+		return
 	}
 
 	const related = products.filter(product =>

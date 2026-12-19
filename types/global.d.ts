@@ -1,0 +1,35 @@
+import type { WithId } from 'mongodb'
+
+type Prettify<T> = {
+	[K in keyof T]: T[K]
+} & {}
+
+declare global {
+	type Product = {
+		name: string
+		image_url: string
+		description?: string
+		rating?: number
+		category: string[]
+		price: number
+		inStock: boolean
+	}
+
+	type PostProduct = {
+		name: string
+		price: number
+		image_url: string
+		description: string
+		category: string
+		inStock: string
+	}
+
+	type GetProduct = {
+		category?: string
+		inStock?: string
+		minPrice?: string
+		maxPrice?: string
+	}
+
+	type ProductWithID = Prettify<WithId<Product>>
+}

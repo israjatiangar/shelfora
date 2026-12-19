@@ -1,4 +1,3 @@
-import type { Product } from '@/data/products.db'
 import { getDB } from '@/utils/db.utils'
 import { ObjectId, type WithId } from 'mongodb'
 
@@ -24,10 +23,15 @@ export class Home {
 		return db.collection('products').insertOne(this)
 	}
 
-	static async fetchAll() {
+	static async fetchAll(): Promise<ProductWithID[]> {
 		const db = getDB()
 		return db.collection('products').find().toArray() as Promise<
 			WithId<Product>[]
 		>
+	}
+	static async delete(id: string) {
+		console.log(id)
+		const db = getDB()
+		await db.collection('products').deleteOne({ _id: new ObjectId(id) })
 	}
 }
