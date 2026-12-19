@@ -20,7 +20,7 @@ app.get(
 	}
 )
 
-await connect(() => {
+connect(() => {
 	app.listen(PORT, (): void => {
 		console.log(`Server Started at http://localhost:${PORT}`)
 	})

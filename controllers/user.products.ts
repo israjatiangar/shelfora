@@ -14,11 +14,11 @@ type ProductQuery = {
 }
 
 export async function getProductswithQuery(
-	req: Request<{}, unknown, {}, ProductQuery>,
+	req: Request<never, never, never, ProductQuery>,
 	res: Response<Product[] | { message: string }>
 ) {
 	const { category, inStock, minPrice, maxPrice } = req.query
-	let data: WithId<Product>[] = await Home.fetchAll()
+	const data: WithId<Product>[] = await Home.fetchAll()
 
 	const [filteredData, filterError] = await tryCatch<WithId<Product>[]>(
 		async () => productFilter(data, { inStock, category, minPrice, maxPrice })
@@ -31,7 +31,8 @@ export async function getProductswithQuery(
 
 	res.format({
 		json: () => res.json(filteredData),
-		html: () => res.render('products', { title: 'Products', filteredData }),
+		html: () =>
+			res.render('products', { title: 'Products', data: filteredData }),
 		default: () =>
 			res
 				.status(406)

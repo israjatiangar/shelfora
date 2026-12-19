@@ -5,7 +5,7 @@
 	"private": true,
 	"scripts": {
 		"tail": "bunx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/style.css --watch",
-		"watch": "node --watch index.ts",
+		"watch": "bun --watch index",
 		"hot": "bun --hot index.ts",
 		"typecheck": "bun check",
 		"test": "bun test tests/"
