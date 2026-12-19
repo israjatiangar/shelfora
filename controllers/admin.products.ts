@@ -11,7 +11,10 @@ type reqProduct = {
 	inStock: string
 }
 
-export async function addProduct(req: Request, res: Response) {
+export async function addProduct(
+	req: Request<never, never, never, reqProduct>,
+	res: Response
+) {
 	if (!req.body) return
 	const product: reqProduct = req.body
 

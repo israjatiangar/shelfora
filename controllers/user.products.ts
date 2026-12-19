@@ -20,8 +20,8 @@ export async function getProductswithQuery(
 	const { category, inStock, minPrice, maxPrice } = req.query
 	const data: WithId<Product>[] = await Home.fetchAll()
 
-	const [filteredData, filterError] = await tryCatch<WithId<Product>[]>(
-		async () => productFilter(data, { inStock, category, minPrice, maxPrice })
+	const [filteredData, filterError] = tryCatch<WithId<Product>[]>(() =>
+		productFilter(data, { inStock, category, minPrice, maxPrice })
 	)
 
 	if (filterError !== null) {

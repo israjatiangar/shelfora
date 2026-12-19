@@ -20,12 +20,12 @@ export class Home {
 	}
 
 	async save() {
-		const db = await getDB()
+		const db = getDB()
 		return db.collection('products').insertOne(this)
 	}
 
 	static async fetchAll() {
-		const db = await getDB()
+		const db = getDB()
 		return db.collection('products').find().toArray() as Promise<
 			WithId<Product>[]
 		>

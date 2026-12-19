@@ -8,14 +8,14 @@ export async function connect(fn: () => void) {
 	const client = new MongoClient(uri)
 	try {
 		database = client.db('shelfora')
-		client.connect()
+		await client.connect()
 		fn()
 	} catch (err) {
 		console.error('Failed to connect to MongoDB:', err)
 	}
 }
 
-export async function getDB() {
+export function getDB() {
 	if (database === undefined) {
 		throw new Error(`Couldn't find MongoDB`)
 	}

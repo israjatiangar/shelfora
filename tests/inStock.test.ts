@@ -39,8 +39,9 @@ describe('GET /products', () => {
 	badArgs.forEach(item => inStockwithBadParam(String(item)))
 
 	function inStockwithBadParam(arg: unknown) {
-		it(`rejects ${arg} as Invalid Argument`, async () => {
-			const res = await fetch(`${base}/?inStock=${arg}`)
+		const strArg = String(arg)
+		it(`rejects ${strArg} as Invalid Argument`, async () => {
+			const res = await fetch(`${base}/?inStock=${strArg}`)
 			expect(res.status).toBe(400)
 			const body = (await res.json()) as Product[]
 			expect(Object.keys(body).includes('message')).toBe(true)

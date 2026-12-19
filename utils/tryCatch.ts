@@ -1,8 +1,8 @@
 type Result<T, E = Error> = [T, null] | [null, E]
 
-export async function tryCatch<T>(fn: () => Promise<T>): Promise<Result<T>> {
+export function tryCatch<T>(fn: () => T): Result<T> {
 	try {
-		const data = await fn()
+		const data = fn()
 		return [data, null]
 	} catch (err) {
 		if (Error.isError(err)) return [null, err]
