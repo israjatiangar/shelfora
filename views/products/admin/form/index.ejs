@@ -11,8 +11,11 @@
 
 	<form
 		class="bg-base-100 border-base-200 grid grid-cols-1 gap-6 rounded-2xl border p-6 shadow-sm md:grid-cols-2 md:p-8"
-		action="/products/add"
+		action="/admin/products/add"
 		method="post">
+		<% if (locals.edit){ %>
+		<input type="hidden" name="id" value="<%=locals.products._id%>" />
+		<% } %>
 		<fieldset class="fieldset col-span-full">
 			<legend class="fieldset-legend font-bold">Product Name</legend>
 			<input

@@ -71,14 +71,14 @@ export async function postAddProduct(
 		0,
 		categories,
 		product.price,
-		product.inStock === 'on'
+		product.inStock === 'on',
+		product.id
 	)
-
 	await newProduct.save()
 
 	const formatResponse = new FormatResponse(
 		{ message: 'product successfully added' },
-		{ redirect: '/admin/products/' }
+		{ redirect: '/admin/products' }
 	)
 
 	formatResponse.andSend(res)
@@ -86,10 +86,12 @@ export async function postAddProduct(
 // #endregion
 
 // #region Edit Products
-export async function getUpdateProducts(req: Request, res: Response) {
-	const fetchedProduct = await Home.fetchById(String(req.params.id))
+export async function postUpdateProducts(req: Request, res: Response) {
+	const id = req.body.id
+	console.log(id)
+	const edit = req.body.edit
+	const fetchedProduct = await Home.fetchById(String(id))
 
-	const edit = true
 	res.render('products/admin/form', {
 		title: `Edit ${fetchedProduct.name}`,
 		products: fetchedProduct,

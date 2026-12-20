@@ -46,11 +46,17 @@
 			<div class="card-actions mt-8 flex-wrap gap-2 *:flex-1">
 				<button class="btn btn-outline">Add to Wishlist</button>
 				<button class="btn btn-primary">Add to Cart</button>
-				<a
-					class="btn btn-warning"
-					href="/admin/products/update/<%= locals.products._id%>?edit=true"
-					>Edit</a
-				>
+				<form
+					class="block w-full"
+					action="/admin/products/update/"
+					method="POST">
+					<input
+						type="hidden"
+						name="id"
+						value="<%= locals.products._id %>" />
+					<input type="hidden" name="edit" value="true" />
+					<button class="btn-block btn btn-warning">Edit</button>
+				</form>
 				<a class="btn btn-error" href="">Delete</a>
 			</div>
 		</div>

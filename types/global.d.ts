@@ -16,6 +16,7 @@ declare global {
 	}
 
 	type PostProduct = {
+		id?: string
 		name: string
 		price: number
 		image_url: string

@@ -12,7 +12,6 @@ export class FormatResponse {
 		const render = { ...this.render }
 
 		if ('path' in render) {
-			console.log(render.data)
 			viewhtml = () => res.render(render.path, render.data)
 		} else {
 			viewhtml = () => res.redirect(render.redirect)

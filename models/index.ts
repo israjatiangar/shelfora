@@ -20,6 +20,12 @@ export class Home {
 
 	async save() {
 		const db = getDB()
+		const id = this._id
+		if (id) {
+			return db
+				.collection('products')
+				.updateOne({ _id: new ObjectId(id) }, { $set: { ...this } })
+		}
 		return db.collection('products').insertOne(this)
 	}
 

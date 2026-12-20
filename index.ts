@@ -10,8 +10,8 @@ export const app: Express = express()
 
 app.use(express.static('public'))
 app.set('view engine', 'ejs')
-userRouter.use(express.urlencoded({ extended: true }))
-userRouter.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+app.use(express.json())
 
 app.use('/products', userRouter)
 app.use('/admin', adminRouter)

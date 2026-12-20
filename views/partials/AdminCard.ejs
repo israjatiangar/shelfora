@@ -36,15 +36,44 @@
 			<div class="card-actions">
 				<a
 					href="/admin/products/<%= locals._id%>"
-					class="btn btn-sm btn-primary">
+					class="btn btn-primary">
 					View
 				</a>
-				<form action="/products/delete" method="POST">
-					<input name="id" type="hidden" value="<%=locals._id%>" />
-					<button class="btn btn-sm btn-error" type="submit">
-						Delete
-					</button>
-				</form>
+				<div class="dropdown dropdown-end">
+					<div
+						class="btn btn-soft"
+						tabindex="0"
+						role="button"
+						class="btn m-1">
+						⋯
+					</div>
+					<div
+						class="menu dropdown-content dropdown-end bg-base-300 rounded-box z-1 mt-2 w-52 gap-2 p-2 shadow-sm">
+						<form action="/admin/products/update" method="POST">
+							<input
+								name="id"
+								type="hidden"
+								value="<%= locals._id %>" />
+							<input name="edit" type="hidden" value="true" />
+							<button
+								class="btn btn-warning btn-block"
+								type="submit">
+								Edit
+							</button>
+						</form>
+						<form action="/admin/products/delete" method="POST">
+							<input
+								name="id"
+								type="hidden"
+								value="<%=locals._id%>" />
+							<button
+								class="btn btn-error btn-block"
+								type="submit">
+								Delete
+							</button>
+						</form>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
