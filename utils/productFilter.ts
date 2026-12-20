@@ -22,13 +22,13 @@ export function productFilter(
 		)
 	}
 
-	if (minPrice) {
+	if (minPrice !== undefined) {
 		if (Number.isNaN(Number(minPrice)))
 			badQuery('Error Parsing Instock Parameter')
 		data = data.filter(product => product.price > Number(minPrice))
 	}
 
-	if (maxPrice) {
+	if (maxPrice !== undefined) {
 		if (Number.isNaN(Number(maxPrice)))
 			badQuery('Error Parsing Instock Parameter')
 		data = data.filter(product => product.price < Number(maxPrice))

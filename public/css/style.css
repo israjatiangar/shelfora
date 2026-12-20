@@ -1704,11 +1704,26 @@
       }
     }
   }
+  .absolute {
+    position: absolute;
+  }
   .relative {
     position: relative;
   }
   .static {
     position: static;
+  }
+  .top-2 {
+    top: calc(var(--spacing) * 2);
+  }
+  .top-4 {
+    top: calc(var(--spacing) * 4);
+  }
+  .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
+  .right-4 {
+    right: calc(var(--spacing) * 4);
   }
   @layer daisyui.l1.l2.l3 {
     .textarea {
@@ -2203,6 +2218,12 @@
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .flex-row {
     flex-direction: row;
   }
@@ -2487,6 +2508,11 @@
       --btn-p: 0.75rem;
       --size: calc(var(--size-field, 0.25rem) * 8);
     }
+    .btn-warning {
+      --btn-color: var(--color-warning);
+      --btn-fg: var(--color-warning-content);
+      --btn-soft-bg: initial;
+    }
     .badge-neutral {
       --badge-color: var(--color-neutral);
       --badge-fg: var(--color-neutral-content);
@@ -2494,6 +2520,9 @@
     .toggle-primary:checked, .toggle-primary[aria-checked="true"] {
       --input-color: var(--color-primary);
     }
+  }
+  :is(.\*\:flex-1 > *) {
+    flex: 1;
   }
   @media (hover: hover) {
     .hover\:shadow-lg:hover {
@@ -2504,6 +2533,12 @@
   @media (width >= 40rem) {
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sm\:gap-4 {
+      gap: calc(var(--spacing) * 4);
     }
   }
   @media (width >= 48rem) {

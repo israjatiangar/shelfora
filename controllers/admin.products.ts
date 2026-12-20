@@ -3,10 +3,7 @@ import type { Request, Response } from 'express'
 import { Home } from '@/models'
 import { tryCatch } from '@/utils/tryCatch'
 import { productFilter } from '@/utils/productFilter'
-
-export function getAddProducts(_req: Request, res: Response) {
-	res.render('products/admin/add')
-}
+import { FormatResponse } from '@/utils/FormatResponse'
 
 export function deleteProduct(
 	req: Request<never, never, { id: string }, never>,
@@ -17,7 +14,7 @@ export function deleteProduct(
 	const [_, err] = tryCatch(async () => Home.delete(id))
 	if (err) {
 		res.json({ message: 'Error While Deleting data' })
-	} else res.redirect('/products/admin')
+	} else res.redirect('/admin/products')
 }
 
 export async function getAdmin(req: Request, res: Response) {
@@ -33,15 +30,17 @@ export async function getAdmin(req: Request, res: Response) {
 		return
 	}
 
-	res.format({
-		json: () => res.json(filteredData),
-		html: () =>
-			res.render('products/admin', { title: 'Products', data: filteredData }),
-		default: () =>
-			res
-				.status(406)
-				.json({ message: 'Supported Formats: text/html, application/json' }),
+	const formatResponse = new FormatResponse(filteredData, {
+		path: 'products/admin',
+		data: { title: 'Products', products: filteredData },
 	})
+	formatResponse.andSend(res)
+}
+
+// #region AddProducts
+export function getAddProducts(_req: Request, res: Response) {
+	const edit = false
+	res.render('products/admin/form', { title: 'Add Products', edit })
 }
 
 export async function postAddProduct(
@@ -77,8 +76,58 @@ export async function postAddProduct(
 
 	await newProduct.save()
 
-	res.format({
-		json: () => res.json({ message: 'product successfully added' }),
-		html: () => res.redirect('/products'),
+	const formatResponse = new FormatResponse(
+		{ message: 'product successfully added' },
+		{ redirect: '/admin/products/' }
+	)
+
+	formatResponse.andSend(res)
+}
+// #endregion
+
+// #region Edit Products
+export async function getUpdateProducts(req: Request, res: Response) {
+	const fetchedProduct = await Home.fetchById(String(req.params.id))
+
+	const edit = true
+	res.render('products/admin/form', {
+		title: `Edit ${fetchedProduct.name}`,
+		products: fetchedProduct,
+		edit,
 	})
+}
+// #endregion
+
+export async function getAdminProductDetails(
+	req: Request<{ id: string }>,
+	res: Response<ProductWithID | { message: string }>
+) {
+	const { id } = req.params
+	const fetchedProducts = await Home.fetchAll()
+	const filteredProducts = fetchedProducts.find(
+		item => item._id.toString() === id
+	)
+
+	if (!filteredProducts) {
+		res.status(404).json({ message: 'No product found matching that id' })
+		return
+	}
+
+	const related = fetchedProducts.filter(product =>
+		product.category.some(
+			category =>
+				filteredProducts?.category.includes(category) &&
+				product._id !== filteredProducts._id
+		)
+	)
+
+	const formatResponse = new FormatResponse(filteredProducts, {
+		path: 'products/admin/id',
+		data: {
+			title: `${filteredProducts?.name} Products`,
+			products: filteredProducts,
+			related,
+		},
+	})
+	formatResponse.andSend(res)
 }

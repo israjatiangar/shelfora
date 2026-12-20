@@ -31,5 +31,14 @@ declare global {
 		maxPrice?: string
 	}
 
+	type Render =
+		| {
+				path: string
+				data: {}
+		  }
+		| {
+				redirect: string
+		  }
+
 	type ProductWithID = Prettify<WithId<Product>>
 }

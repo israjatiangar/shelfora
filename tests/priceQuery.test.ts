@@ -13,7 +13,6 @@ beforeAll(() => {
 afterAll(() => {
 	server.close()
 })
-
 describe('GET /products', () => {
 	repeat(2, () => {
 		const Price = Math.round(Math.random() * 100)

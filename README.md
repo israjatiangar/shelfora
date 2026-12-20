@@ -1,11 +1,9 @@
 # Shelfora - Node.js + Express REST API
 
-A REST API for a small e-commerce store, built with Node.js and Express to
-practice backend fundamentals: routing, middleware, query filtering, and
+A lightweight e-commerce application that combines server-rendered HTML pages
+with JSON REST endpoints. Built with Node.js and Express, Shelfora demonstrates
+routing, middleware, query filtering, content negotiation, and integration
 testing.
-
-The same routes return either a rendered HTML page or JSON, depending on the
-request's Accept header.
 
 ## Features
 
@@ -34,7 +32,7 @@ request's Accept header.
       minPrice, maxPrice)
     - /:id : serves a specific product depending on id
 - POST:
-  - /products/add: you can use this route to add products via JSON, or
+  - /admin/products/add: you can use this route to add products via JSON, or
     x-www-form-urlencoded
 
 ## Running locally
@@ -43,6 +41,7 @@ Requires [Bun](https://bun.sh).
 
 ```shell
 bun install
+cp .env.example .env
 bun run dev
 bun test
 ```

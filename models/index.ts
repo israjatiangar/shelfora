@@ -25,9 +25,13 @@ export class Home {
 
 	static async fetchAll(): Promise<ProductWithID[]> {
 		const db = getDB()
-		return db.collection('products').find().toArray() as Promise<
-			WithId<Product>[]
-		>
+		return (await db.collection('products').find().toArray()) as ProductWithID[]
+	}
+	static async fetchById(id: string): Promise<ProductWithID> {
+		const db = getDB()
+		return (await db
+			.collection('products')
+			.findOne({ _id: new ObjectId(id) })) as ProductWithID
 	}
 	static async delete(id: string) {
 		console.log(id)

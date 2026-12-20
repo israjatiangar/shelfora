@@ -1,7 +1,9 @@
 <%- include('../../../partials/Header')%>
 <main class="mx-auto max-w-3xl px-4 py-8">
 	<header class="mb-8">
-		<h1 class="text-3xl font-bold tracking-tight">Add New Product</h1>
+		<h1 class="text-3xl font-bold tracking-tight">
+			<%= locals.edit===true?'Edit This Product':'Add New Product'%>
+		</h1>
 		<p class="text-base-content/60">
 			Fill in the details to list a new product in the store.
 		</p>
@@ -19,6 +21,7 @@
 				type="text"
 				class="input w-full"
 				placeholder="e.g., Premium Wireless Headphones"
+				value="<%= edit && locals.products? locals.products.name:''%>"
 				required />
 		</fieldset>
 
@@ -30,6 +33,7 @@
 				type="url"
 				class="input w-full"
 				placeholder="https://images.unsplash.com/..."
+				value="<%= edit && locals.products? locals.products.image_url:''%>"
 				required />
 		</fieldset>
 
@@ -41,6 +45,7 @@
 				type="number"
 				step="0.01"
 				class="input w-full"
+				value="<%= edit && locals.products? locals.products.price:''%>"
 				placeholder="0.00"
 				required />
 		</fieldset>
@@ -52,6 +57,7 @@
 				type="text"
 				class="input w-full"
 				name="category"
+				value="<%= edit && locals.products? locals.products.category.join(', '):''%>"
 				placeholder="electronics, accessories, home"
 				required />
 			<p class="fieldset-label text-xs opacity-60">
@@ -67,7 +73,8 @@
 				id="Description"
 				name="description"
 				class="textarea h-32 w-full resize-none"
-				placeholder="Provide a detailed description of your product..."></textarea>
+				placeholder="Provide a detailed description of your product...">
+<%= edit && locals.products? locals.products.description.trim():''%></textarea>
 		</fieldset>
 
 		<fieldset
