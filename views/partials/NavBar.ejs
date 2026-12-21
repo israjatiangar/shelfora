@@ -1,16 +1,18 @@
 <header
-	class="sticky top-0 z-30 border-b border-base-200 bg-base-100/95 backdrop-blur">
+	class="border-base-200 bg-base-100/95 fixed top-0 z-30 w-full border-b backdrop-blur">
 	<nav class="navbar mx-auto max-w-7xl px-4" aria-label="Primary">
 		<div class="flex-1">
 			<a
 				href="/products"
-				class="text-2xl font-display font-semibold tracking-tight text-primary">
+				class="font-display text-primary text-2xl font-semibold tracking-tight">
 				Shelfora
 			</a>
 		</div>
 		<div class="hidden items-center gap-2 md:flex">
 			<a href="/products" class="btn btn-ghost min-h-11">Home</a>
-			<a href="/products/all" class="btn btn-ghost min-h-11">All Products</a>
+			<a href="/products/all" class="btn btn-ghost min-h-11"
+				>All Products</a
+			>
 			<a href="/admin/products" class="btn btn-ghost min-h-11">Admin</a>
 		</div>
 		<details class="dropdown dropdown-end md:hidden">
@@ -29,7 +31,7 @@
 				</svg>
 			</summary>
 			<ul
-				class="menu dropdown-content z-10 mt-3 w-52 rounded-box bg-base-100 p-2 shadow-lg">
+				class="menu dropdown-content rounded-box bg-base-100 z-10 mt-3 w-52 p-2 shadow-lg">
 				<li><a href="/products" class="min-h-11">Home</a></li>
 				<li><a href="/products/all" class="min-h-11">Shop all</a></li>
 			</ul>

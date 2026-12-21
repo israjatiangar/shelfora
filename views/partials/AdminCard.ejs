@@ -1,6 +1,9 @@
-<article class="card border border-base-200 bg-base-100 transition-shadow hover:shadow-md">
-	<figure class="relative aspect-square overflow-hidden bg-base-200">
-		<div class="absolute inset-0 grid place-items-center" aria-hidden="true">
+<article
+	class="card border-base-200 bg-base-100 border transition-shadow hover:shadow-md">
+	<figure class="bg-base-200 relative aspect-square overflow-hidden">
+		<div
+			class="absolute inset-0 grid place-items-center"
+			aria-hidden="true">
 			<span class="badge badge-ghost">Image unavailable</span>
 		</div>
 		<img
@@ -18,7 +21,7 @@
 			<% } %>
 		</div>
 
-		<p class="min-h-10 line-clamp-2 text-sm text-base-content/70">
+		<p class="text-base-content/70 line-clamp-2 min-h-10 text-sm">
 			<%= locals.description || 'No description available.' %>
 		</p>
 
@@ -34,25 +37,46 @@
 			<span class="text-lg font-semibold">
 				$<%= Math.round(locals.price)%>
 			</span>
-			<a href="/admin/products/<%= locals._id%>" class="btn btn-primary btn-sm min-h-11">View</a>
+			<a
+				href="/admin/products/<%= locals._id%>"
+				class="btn btn-primary btn-sm min-h-11"
+				>View</a
+			>
 		</div>
 		<div class="dropdown dropdown-end self-end">
-			<button type="button" class="btn btn-ghost btn-sm min-h-11">Manage</button>
-			<ul class="menu dropdown-content z-10 mt-2 w-56 rounded-box border border-base-200 bg-base-100 p-2 shadow-lg">
+			<button type="button" class="btn btn-ghost btn-sm min-h-11">
+				Manage
+			</button>
+			<ul
+				class="menu dropdown-content rounded-box border-base-200 bg-base-100 z-10 mt-2 w-56 border p-2 shadow-lg">
 				<li>
 					<form action="/admin/products/update" method="POST">
-						<input name="id" type="hidden" value="<%= locals._id %>" />
+						<input
+							name="id"
+							type="hidden"
+							value="<%= locals._id %>" />
 						<input name="edit" type="hidden" value="true" />
-						<button class="min-h-11 w-full" type="submit">Edit product</button>
+						<button class="min-h-11 w-full" type="submit">
+							Edit product
+						</button>
 					</form>
 				</li>
 				<li>
 					<details>
-						<summary class="min-h-11 text-error">Delete</summary>
-						<p class="px-3 py-2 text-sm">This action cannot be undone.</p>
+						<summary class="text-error min-h-11">Delete</summary>
+						<p class="px-3 py-2 text-sm">
+							This action cannot be undone.
+						</p>
 						<form action="/admin/products/delete" method="POST">
-							<input name="id" type="hidden" value="<%=locals._id%>" />
-							<button class="btn btn-error btn-sm min-h-11 w-full" type="submit">Confirm delete</button>
+							<input
+								name="id"
+								type="hidden"
+								value="<%=locals._id%>" />
+							<button
+								class="btn btn-error btn-sm min-h-11 w-full"
+								type="submit">
+								Confirm delete
+							</button>
 						</form>
 					</details>
 				</li>

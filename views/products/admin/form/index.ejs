@@ -5,22 +5,24 @@
 		<h1 class="font-display text-4xl tracking-tight sm:text-5xl">
 			<%= locals.edit===true?'Edit This Product':'Add New Product'%>
 		</h1>
-		<p class="mt-3 max-w-xl text-base-content/70">
+		<p class="text-base-content/70 mt-3 max-w-xl">
 			Add clear, accurate details so customers can find the right product.
 		</p>
 	</header>
 
 	<form
-		class="card border border-base-200 bg-base-100 shadow-sm"
+		class="card border-base-200 bg-base-100 border shadow-sm"
 		action="/admin/products/add"
 		method="post">
 		<div class="card-body gap-8 p-5 sm:p-8">
 			<% if (locals.edit){ %>
-			<input type="hidden" name="id" value="<%=locals.products._id%>" />
+			<input type="hidden" name="id" value="<%=locals.products?._id%>" />
 			<% } %>
 
 			<fieldset class="fieldset gap-3">
-				<legend class="fieldset-legend text-base font-semibold">Product details</legend>
+				<legend class="fieldset-legend text-base font-semibold">
+					Product details
+				</legend>
 				<label for="name" class="label">Product name</label>
 				<input
 					id="name"
@@ -28,14 +30,16 @@
 					type="text"
 					class="input w-full"
 					placeholder="e.g., Premium Wireless Headphones"
-					value="<%= edit && locals.products? locals.products.name:''%>"
+					value="<%= edit && locals.products?.name ? locals.products.name : ''%>"
 					required />
 				<p class="label">Use the name customers will recognize.</p>
 			</fieldset>
 
 			<div class="grid gap-6 sm:grid-cols-2">
 				<fieldset class="fieldset gap-3">
-					<legend class="fieldset-legend text-base font-semibold">Product image</legend>
+					<legend class="fieldset-legend text-base font-semibold">
+						Product image
+					</legend>
 					<label for="Image" class="label">Image URL</label>
 					<input
 						id="Image"
@@ -43,13 +47,17 @@
 						type="url"
 						class="input w-full"
 						placeholder="https://images.unsplash.com/..."
-						value="<%= edit && locals.products? locals.products.image_url:''%>"
+						value="<%= edit && locals.products?.image_url ? locals.products.image_url : '' %>"
 						required />
-					<p class="label">Use a direct link to a clear product image.</p>
+					<p class="label">
+						Use a direct link to a clear product image.
+					</p>
 				</fieldset>
 
 				<fieldset class="fieldset gap-3">
-					<legend class="fieldset-legend text-base font-semibold">Pricing</legend>
+					<legend class="fieldset-legend text-base font-semibold">
+						Pricing
+					</legend>
 					<label for="Price" class="label">Price ($)</label>
 					<input
 						id="Price"
@@ -57,7 +65,7 @@
 						type="number"
 						step="0.01"
 						class="input w-full"
-						value="<%= edit && locals.products? locals.products.price:''%>"
+						value="<%= edit && locals.products?.price ? locals.products.price:  ''%>"
 						placeholder="0.00"
 						required />
 					<p class="label">Enter the product price in dollars.</p>
@@ -65,46 +73,60 @@
 			</div>
 
 			<fieldset class="fieldset gap-3">
-				<legend class="fieldset-legend text-base font-semibold">Categories</legend>
+				<legend class="fieldset-legend text-base font-semibold">
+					Categories
+				</legend>
 				<label for="Category" class="label">Category names</label>
 				<input
 					id="Category"
 					type="text"
 					class="input w-full"
 					name="category"
-					value="<%= edit && locals.products? locals.products.category.join(', '):''%>"
+					value="<%= edit && locals.products?.category ? locals.products.category.join(', '):''%>"
 					placeholder="electronics, accessories, home"
 					required />
 				<p class="label">Separate multiple categories with commas.</p>
 			</fieldset>
 
 			<fieldset class="fieldset gap-3">
-				<legend class="fieldset-legend text-base font-semibold">Description</legend>
-				<label for="Description" class="label">Product description</label>
+				<legend class="fieldset-legend text-base font-semibold">
+					Description
+				</legend>
+				<label for="Description" class="label"
+					>Product description</label
+				>
 				<textarea
 					id="Description"
 					name="description"
 					class="textarea min-h-36 w-full"
 					placeholder="Provide a detailed description of your product...">
-<%= edit && locals.products? locals.products.description.trim():''%></textarea>
+<%= edit && locals.products?.description ? locals.products.description?.trim() : '' %></textarea>
 			</fieldset>
 
 			<fieldset class="fieldset rounded-box bg-base-200 p-4">
-				<legend class="fieldset-legend text-base font-semibold">Availability</legend>
-				<label for="InStock" class="label min-h-11 cursor-pointer justify-start gap-3">
+				<legend class="fieldset-legend text-base font-semibold">
+					Availability
+				</legend>
+				<label
+					for="InStock"
+					class="label min-h-11 cursor-pointer justify-start gap-3">
 					<input
 						id="InStock"
 						name="inStock"
 						type="checkbox"
 						checked="checked"
-						class="toggle toggle-primary"/>
+						class="toggle toggle-primary" />
 					Product is currently in stock
 				</label>
 			</fieldset>
 
 			<div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-				<button type="reset" class="btn btn-ghost min-h-12">Revert changes</button>
-				<button type="submit" class="btn btn-primary min-h-12 sm:min-w-48">
+				<button type="reset" class="btn btn-ghost min-h-12">
+					Revert changes
+				</button>
+				<button
+					type="submit"
+					class="btn btn-primary min-h-12 sm:min-w-48">
 					Save product
 				</button>
 			</div>
