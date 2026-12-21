@@ -7,4 +7,8 @@
 		<link rel="stylesheet" href="/css/style.css">
 		<title><%= locals.title %></title>
 	</head>
-	<body class="bg-base-300 antialiased ">
+	<body class="bg-base-100 font-sans text-base-content antialiased">
+		<a href="#main-content" class="link link-primary sr-only focus:not-sr-only focus:btn focus:btn-primary focus:fixed focus:left-4 focus:top-4 focus:z-50">
+			Skip to content
+		</a>
+		<%- include('./NavBar.ejs')%>

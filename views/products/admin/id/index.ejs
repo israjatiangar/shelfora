@@ -1,53 +1,55 @@
 <%- include('./../../../partials/Header') %>
-<main class="mx-auto max-w-6xl space-y-4 px-4 py-8">
-	<a href="/admin/products" class="btn btn-ghost btn-sm mb-6"
-		>← Back to shop</a
-	>
+<main id="main-content" class="mx-auto max-w-7xl space-y-16 px-4 py-8 md:py-12">
+	<a href="/admin/products" class="btn btn-ghost min-h-11">← Back to catalog</a>
 
-	<article class="card bg-base-100 border-base-200 border shadow-sm">
-		<figure class="bg-base-200 relative p-0 md:p-8">
+	<article class="grid overflow-hidden rounded-box border border-base-200 bg-base-100 lg:grid-cols-2">
+		<figure class="relative aspect-square min-h-80 bg-base-200 lg:aspect-auto lg:min-h-96">
+			<div class="absolute inset-0 grid place-items-center" aria-hidden="true">
+				<span class="badge badge-ghost">Image unavailable</span>
+			</div>
 			<img
 				src="<%= locals.products.image_url %>"
 				alt="<%= locals.products.name %>"
-				class="md:rounded-field aspect-square h-auto w-full rounded-none object-cover shadow-lg md:aspect-video" />
+				class="relative size-full object-cover" />
 		</figure>
 
-		<div class="card-body p-8">
-			<div class="badge badge-outline text-xs tracking-widest uppercase">
+		<div class="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
+			<div class="flex flex-wrap gap-2">
+				<span class="badge badge-warning badge-soft">Admin view</span>
+				<span class="badge badge-outline uppercase tracking-widest">
 				<%= locals.products.category[0] || 'Product' %>
+				</span>
 			</div>
 
-			<h1 class="text-4xl font-extrabold tracking-tight">
+			<h1 class="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
 				<%=locals.products.name%>
 			</h1>
 
-			<p class="text-primary mt-2 text-3xl font-bold">
+			<p class="mt-5 text-3xl font-semibold text-primary">
 				$<%= Math.round(locals.products.price) %>
 			</p>
 
-			<div class="divider my-4"></div>
+			<div class="divider my-6"></div>
 
 			<div class="space-y-4">
-				<h3 class="font-bold">Description</h3>
-				<p class="text-base-content/70 leading-relaxed">
+				<h2 class="text-lg font-semibold">About this find</h2>
+				<p class="leading-relaxed text-base-content/75">
 					<%=locals.products.description || `No detailed description
 					available.`%>
 				</p>
 			</div>
 
-			<div class="mt-4 flex flex-wrap gap-2">
+			<div class="mt-6 flex flex-wrap gap-2">
 				<% locals.products.category.forEach((cat)=>{%>
-				<span class="badge badge-soft text-[10px] uppercase"
-					>#<%= cat %></span
-				>
+				<span class="badge badge-soft badge-secondary uppercase">#<%= cat %></span>
 				<% }) %>
 			</div>
 
-			<div class="card-actions mt-8 flex-wrap gap-2 *:flex-1">
-				<button class="btn btn-outline">Add to Wishlist</button>
-				<button class="btn btn-primary">Add to Cart</button>
+			<div class="mt-8 grid gap-3 sm:grid-cols-2">
+				<button class="btn btn-outline min-h-12">Add to Wishlist</button>
+				<button class="btn btn-primary min-h-12">Add to Cart</button>
 				<form
-					class="block w-full"
+					class="sm:col-span-2"
 					action="/admin/products/update/"
 					method="POST">
 					<input
@@ -55,24 +57,31 @@
 						name="id"
 						value="<%= locals.products._id %>" />
 					<input type="hidden" name="edit" value="true" />
-					<button class="btn-block btn btn-warning">Edit</button>
+					<button class="btn btn-warning min-h-12 w-full">Edit product</button>
 				</form>
-				<a class="btn btn-error" href="">Delete</a>
+				<a class="btn btn-error min-h-12 sm:col-span-2" href="">Delete</a>
 			</div>
 		</div>
 	</article>
-	<section>
-		<header class="my-8">
-			<h2 class="text-3xl font-bold tracking-tight">Related</h2>
-			<p class="text-base-content/60">
-				Some other products that you might like.
-			</p>
+	<section aria-labelledby="related-products-heading">
+		<header class="mb-6">
+			<p class="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">Keep exploring</p>
+			<h2 id="related-products-heading" class="font-display text-3xl tracking-tight sm:text-4xl">Related products</h2>
+			<p class="mt-2 text-base-content/70">A few more thoughtful finds to discover.</p>
 		</header>
-		<div
-			class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+		<div class="product-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 			<% locals.related.map((item)=>{%> <%-
 			include('./../../../partials/AdminCard',item)%> <% })%>
 		</div>
+		<section class="empty-state card mt-6 border border-base-300 bg-base-200 p-8 text-center" aria-labelledby="empty-admin-related-heading">
+			<svg class="mx-auto size-10 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" />
+				<path stroke-linecap="round" d="M12 12v8.5" />
+			</svg>
+			<h3 id="empty-admin-related-heading" class="font-display text-2xl">No related products available</h3>
+			<p class="text-base-content/70">Return to the catalog to review all products.</p>
+			<a href="/admin/products" class="btn btn-primary min-h-12">Back to catalog</a>
+		</section>
 	</section>
 </main>
 <%- include('./../../../partials/Footer') %>

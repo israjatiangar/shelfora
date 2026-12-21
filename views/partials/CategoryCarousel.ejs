@@ -1,0 +1,9 @@
+<div class="w-full">
+	<div class="carousel carousel-center w-full gap-4 py-2 sm:gap-6">
+		<% locals.products.map((item) => { %>
+		<div class="carousel-item w-72 sm:w-80">
+			<%- include('../partials/Card', item) %>
+		</div>
+		<% }) %>
+	</div>
+</div>

@@ -2,7 +2,7 @@ import type { Response } from 'express'
 
 export class FormatResponse {
 	constructor(
-		public jsonData: {},
+		public jsonData: object,
 		public render: Render
 	) {}
 

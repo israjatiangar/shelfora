@@ -1,16 +1,36 @@
-import type { Request, Response } from 'express'
+import type { Request, Response } from "express"
 
-import { Home } from '@/models'
-import { productFilter } from '@/utils/productFilter'
-import { tryCatch } from '@/utils/tryCatch'
-import { FormatResponse } from '@/utils/FormatResponse'
+import { Home } from "@/models"
+import { productFilter } from "@/utils/productFilter"
+import { tryCatch } from "@/utils/tryCatch"
+import { FormatResponse } from "@/utils/FormatResponse"
+
+export async function getUserHome(
+	_req: Request<never, never, never, never>,
+	res: Response
+) {
+	const allProducts: ProductWithID[] = await Home.fetchAll()
+	const productsByCategory: Record<string, ProductWithID[]> = {}
+
+	allProducts.map(item => {
+		item.category.map(category => {
+			;(productsByCategory[category] ??= []).push(item)
+		})
+	})
+
+	const formatResponse = new FormatResponse(productsByCategory, {
+		path: "products",
+		data: { title: "Home", productsByCategory }
+	})
+	formatResponse.andSend(res)
+}
 
 export async function getProductswithQuery(
 	req: Request<never, never, never, GetProduct>,
 	res: Response<ProductWithID[] | { message: string }>
 ) {
 	const productQuery = req.query
-	const data: ProductWithID[] = (await Home.fetchAll()) as ProductWithID[]
+	const data: ProductWithID[] = await Home.fetchAll()
 
 	const [filteredData, filterError] = tryCatch<ProductWithID[]>(() =>
 		productFilter(data, productQuery)
@@ -22,8 +42,12 @@ export async function getProductswithQuery(
 	}
 
 	const formatResponse = new FormatResponse(filteredData, {
-		path: 'products',
-		data: { title: 'Products List', products: filteredData },
+		path: "products/all",
+		data: {
+			title: "Products List",
+			products: filteredData,
+			filter: productQuery
+		}
 	})
 	formatResponse.andSend(res)
 }
@@ -39,7 +63,7 @@ export async function getProductDetails(
 	)
 
 	if (!filteredProducts) {
-		res.status(404).json({ message: 'No product found matching that id' })
+		res.status(404).json({ message: "No product found matching that id" })
 		return
 	}
 
@@ -52,12 +76,12 @@ export async function getProductDetails(
 	)
 
 	const formatResponse = new FormatResponse(filteredProducts, {
-		path: 'products/id',
+		path: "products/id",
 		data: {
 			title: `${filteredProducts?.name} Products`,
 			products: filteredProducts,
-			related,
-		},
+			related
+		}
 	})
 	formatResponse.andSend(res)
 }

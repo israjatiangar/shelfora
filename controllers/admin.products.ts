@@ -1,9 +1,9 @@
-import type { Request, Response } from 'express'
+import type { Request, Response } from "express"
 
-import { Home } from '@/models'
-import { tryCatch } from '@/utils/tryCatch'
-import { productFilter } from '@/utils/productFilter'
-import { FormatResponse } from '@/utils/FormatResponse'
+import { Home } from "@/models"
+import { tryCatch } from "@/utils/tryCatch"
+import { productFilter } from "@/utils/productFilter"
+import { FormatResponse } from "@/utils/FormatResponse"
 
 export function deleteProduct(
 	req: Request<never, never, { id: string }, never>,
@@ -13,8 +13,8 @@ export function deleteProduct(
 
 	const [_, err] = tryCatch(async () => Home.delete(id))
 	if (err) {
-		res.json({ message: 'Error While Deleting data' })
-	} else res.redirect('/admin/products')
+		res.json({ message: "Error While Deleting data" })
+	} else res.redirect("/admin/products")
 }
 
 export async function getAdmin(req: Request, res: Response) {
@@ -31,8 +31,8 @@ export async function getAdmin(req: Request, res: Response) {
 	}
 
 	const formatResponse = new FormatResponse(filteredData, {
-		path: 'products/admin',
-		data: { title: 'Products', products: filteredData },
+		path: "products/admin",
+		data: { title: "Products", products: filteredData, filter: productQuery }
 	})
 	formatResponse.andSend(res)
 }
@@ -40,7 +40,7 @@ export async function getAdmin(req: Request, res: Response) {
 // #region AddProducts
 export function getAddProducts(_req: Request, res: Response) {
 	const edit = false
-	res.render('products/admin/form', { title: 'Add Products', edit })
+	res.render("products/admin/form", { title: "Add Products", edit })
 }
 
 export async function postAddProduct(
@@ -51,18 +51,18 @@ export async function postAddProduct(
 	const product: PostProduct = req.body
 
 	if (
-		product.name === '' ||
+		product.name === "" ||
 		product.price <= 0 ||
 		Number.isNaN(product.price) ||
-		product.category === ''
+		product.category === ""
 	) {
 		return
 	}
 
 	const categories: Array<string> = product.category
-		?.split(',')
+		?.split(",")
 		.map(item => item.toLowerCase().trim())
-		.filter(item => item !== '')
+		.filter(item => item !== "")
 
 	const newProduct = new Home(
 		product.name,
@@ -71,14 +71,14 @@ export async function postAddProduct(
 		0,
 		categories,
 		product.price,
-		product.inStock === 'on',
+		product.inStock === "on",
 		product.id
 	)
 	await newProduct.save()
 
 	const formatResponse = new FormatResponse(
-		{ message: 'product successfully added' },
-		{ redirect: '/admin/products' }
+		{ message: "product successfully added" },
+		{ redirect: "/admin/products" }
 	)
 
 	formatResponse.andSend(res)
@@ -86,16 +86,18 @@ export async function postAddProduct(
 // #endregion
 
 // #region Edit Products
-export async function postUpdateProducts(req: Request, res: Response) {
+export async function postUpdateProducts(
+	req: Request<never, never, { id: string; edit: string }, never>,
+	res: Response
+) {
 	const id = req.body.id
-	console.log(id)
 	const edit = req.body.edit
 	const fetchedProduct = await Home.fetchById(String(id))
 
-	res.render('products/admin/form', {
+	res.render("products/admin/form", {
 		title: `Edit ${fetchedProduct.name}`,
 		products: fetchedProduct,
-		edit,
+		edit
 	})
 }
 // #endregion
@@ -111,7 +113,7 @@ export async function getAdminProductDetails(
 	)
 
 	if (!filteredProducts) {
-		res.status(404).json({ message: 'No product found matching that id' })
+		res.status(404).json({ message: "No product found matching that id" })
 		return
 	}
 
@@ -124,12 +126,12 @@ export async function getAdminProductDetails(
 	)
 
 	const formatResponse = new FormatResponse(filteredProducts, {
-		path: 'products/admin/id',
+		path: "products/admin/id",
 		data: {
 			title: `${filteredProducts?.name} Products`,
 			products: filteredProducts,
-			related,
-		},
+			related
+		}
 	})
 	formatResponse.andSend(res)
 }

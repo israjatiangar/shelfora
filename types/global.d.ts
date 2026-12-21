@@ -32,6 +32,10 @@ declare global {
 		maxPrice?: string
 	}
 
+	type Categories = {
+		categories: string[]
+	}
+
 	type Render =
 		| {
 				path: string

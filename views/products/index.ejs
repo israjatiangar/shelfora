@@ -1,14 +1,82 @@
 <!--@noformat-->
-<%- include('../partials/Header') %>
-<main class="max-w-7xl mx-auto min-h-dvh px-4 py-8">
-	<header class="mb-8">
-		<h1 class="text-3xl font-bold tracking-tight">Our Collection</h1>
-		<p class="text-base-content/60">Discover our latest products and essentials.</p>
-	</header>
-	<section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-		<% locals.products.map((item)=>{%>
-			<%- include('../partials/Card', item)%>
-		<% })%>
+<%- include('./../partials/Header') %>
+<main id="main-content" class="mx-auto min-h-dvh max-w-7xl space-y-16 px-4 py-8 md:py-12">
+	<section class="hero overflow-hidden rounded-box bg-base-200">
+		<div class="hero-content w-full max-w-none flex-col gap-8 p-6 sm:p-10 lg:flex-row-reverse lg:justify-between lg:p-14">
+			<img
+				src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000&auto=format&fit=crop&q=80"
+				class="aspect-video w-full max-w-xl rounded-box object-cover shadow-xl lg:w-1/2"
+				alt="A thoughtfully curated retail space" />
+			<div class="max-w-xl">
+				<p class="badge badge-secondary badge-soft mb-5 uppercase tracking-widest">The Shelfora edit</p>
+				<h1 class="font-display text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+					Make room for the things you love.
+				</h1>
+				<p class="mt-5 max-w-lg text-lg leading-relaxed text-base-content/75">
+					Discover considered essentials and little luxuries, chosen to bring more ease and character to everyday life.
+				</p>
+				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+					<a href="/products/all" class="btn btn-primary min-h-12">Explore the collection</a>
+					<a href="#categories" class="btn btn-ghost min-h-12">Browse categories</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="grid gap-3 sm:grid-cols-3" aria-label="Shopping benefits">
+		<article class="card border border-base-200 bg-base-100">
+			<div class="card-body gap-2 p-5">
+				<span class="badge badge-primary badge-outline">01</span>
+				<h2 class="card-title text-lg">Considered quality</h2>
+				<p class="text-sm text-base-content/70">A thoughtful edit of useful, lasting finds.</p>
+			</div>
+		</article>
+		<article class="card border border-base-200 bg-base-100">
+			<div class="card-body gap-2 p-5">
+				<span class="badge badge-primary badge-outline">02</span>
+				<h2 class="card-title text-lg">Easy delivery</h2>
+				<p class="text-sm text-base-content/70">Reliable shipping, with care from checkout to arrival.</p>
+			</div>
+		</article>
+		<article class="card border border-base-200 bg-base-100">
+			<div class="card-body gap-2 p-5">
+				<span class="badge badge-primary badge-outline">03</span>
+				<h2 class="card-title text-lg">Here to help</h2>
+				<p class="text-sm text-base-content/70">A straightforward experience and support when you need it.</p>
+			</div>
+		</article>
+	</section>
+
+	<section id="categories" class="space-y-10">
+		<header class="max-w-xl">
+			<p class="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">Find your next favorite</p>
+			<h2 class="font-display text-3xl tracking-tight sm:text-4xl">Shop by category</h2>
+			<p class="mt-3 text-base-content/70">Explore a considered collection, with something for every part of your day.</p>
+		</header>
+
+		<div class="category-list space-y-10">
+		<% for (let [categoryName, products] of Object.entries(locals.productsByCategory)){ %>
+			<section aria-labelledby="heading-<%= categoryName.toLowerCase().replace(/\s+/g, '-') %>" class="space-y-4">
+				<header class="flex items-end justify-between gap-4 border-b border-base-300 pb-4">
+					<h3 id="heading-<%= categoryName.toLowerCase().replace(/\s+/g, '-') %>" class="font-display text-2xl tracking-tight capitalize sm:text-3xl">
+						<%= categoryName %>
+					</h3>
+					<a href="/products/all?category=<%= categoryName %>" class="btn btn-ghost btn-sm shrink-0">View all</a>
+				</header>
+
+				<%- include('./../partials/CategoryCarousel', {categoryName, products}) %>
+			</section>
+		<% } %>
+		</div>
+		<section class="empty-state card mx-auto max-w-xl border border-base-300 bg-base-200 p-8 text-center" aria-labelledby="empty-categories-heading">
+			<svg class="mx-auto size-12 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" />
+				<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5" />
+			</svg>
+			<h2 id="empty-categories-heading" class="font-display text-2xl">A fresh collection is on its way</h2>
+			<p class="text-base-content/70">We're carefully gathering new finds. Check back soon or explore the full shop.</p>
+			<a href="/products/all" class="btn btn-primary min-h-12">Explore all products</a>
+		</section>
 	</section>
 </main>
-<%- include('../partials/Footer') %>
+<%- include('./../partials/Footer') %>

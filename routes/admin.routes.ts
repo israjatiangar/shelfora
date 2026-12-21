@@ -1,4 +1,4 @@
-import { Router } from 'express'
+import { Router } from "express"
 
 import {
 	deleteProduct,
@@ -6,13 +6,13 @@ import {
 	getAdmin,
 	getAdminProductDetails,
 	postUpdateProducts,
-	postAddProduct,
-} from '@/controllers/admin.products'
+	postAddProduct
+} from "@/controllers/admin.products"
 
 export const adminRouter: Router = Router()
 
-adminRouter.get('/products', getAdmin)
-adminRouter.route('/products/add').get(getAddProducts).post(postAddProduct)
-adminRouter.route('/products/update/').post(postUpdateProducts)
-adminRouter.post('/products/delete', deleteProduct)
-adminRouter.get('/products/:id', getAdminProductDetails)
+adminRouter.get("/products", getAdmin)
+adminRouter.route("/products/add").get(getAddProducts).post(postAddProduct)
+adminRouter.route("/products/update").post(postUpdateProducts)
+adminRouter.post("/products/delete", deleteProduct)
+adminRouter.get("/products/:id", getAdminProductDetails)

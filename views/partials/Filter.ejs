@@ -1,14 +1,73 @@
-<form method="get" action="/products">
-	<fieldset>
-		<label for=""
-			>Only Show In Stock
-			<input type="radio" name="inStock" value="true" />
+<form class="space-y-6" method="get" action="/products/all">
+	<header
+		class="flex items-center justify-between border-b border-base-300 pb-4">
+		<div>
+			<p class="text-sm font-semibold uppercase tracking-widest text-primary"
+				>Refine</p
+			>
+			<h2 class="mt-1 font-display text-2xl">Filters</h2>
+		</div>
+		<span class="badge badge-outline">Collection</span>
+	</header>
+
+	<fieldset class="fieldset">
+		<legend class="fieldset-legend">Price range</legend>
+		<div class="grid grid-cols-2 gap-3">
+			<label class="flex flex-col gap-2">
+				<span class="label">Minimum</span>
+				<input
+					class="input w-full"
+					type="number"
+					name="minPrice"
+					value="<%= locals.minPrice ? locals.minPrice : '' %>"
+					min="0"
+					step="0.01"
+					placeholder="0.00" />
+			</label>
+			<label class="flex flex-col gap-2">
+				<span class="label">Maximum</span>
+				<input
+					class="input w-full"
+					type="number"
+					name="maxPrice"
+					value="<%= locals.maxPrice ? locals.maxPrice : '' %>"
+					min="0"
+					step="0.01"
+					placeholder="Any" />
+			</label>
+		</div>
+	</fieldset>
+
+	<fieldset class="fieldset">
+		<legend class="fieldset-legend">Categories</legend>
+		<label class="flex flex-col gap-2">
+			<span class="label">Category names</span>
+			<input
+				class="input w-full"
+				type="text"
+				name="category"
+				placeholder="e.g. home, accessories"
+				value="<%= locals.category?locals.category:''%>" />
 		</label>
-		<label for=""
-			>Show Out of Stock
-			<input type="radio" name="inStock" value="false" />
+		<p class="label">Separate multiple categories with commas.</p>
+	</fieldset>
+
+	<fieldset class="fieldset">
+		<legend class="fieldset-legend">Availability</legend>
+		<label class="label min-h-11 cursor-pointer justify-start gap-3">
+			<input
+				class="checkbox checkbox-primary"
+				type="checkbox"
+				name="inStock"
+				value="<%= locals.inStock ? true : false %>" />
+			<span>Only show in-stock items</span>
 		</label>
 	</fieldset>
-	<button>Filter</button>
-	<button type="reset">Reset</button>
+
+	<div class="flex flex-col gap-3">
+		<button class="btn btn-primary min-h-12" type="submit"
+			>Apply filters</button
+		>
+		<button class="btn btn-ghost min-h-11" type="reset">Clear all</button>
+	</div>
 </form>

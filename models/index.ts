@@ -1,5 +1,5 @@
 import { getDB } from '@/utils/db.utils'
-import { ObjectId, type WithId } from 'mongodb'
+import { Collection, ObjectId } from 'mongodb'
 
 export class Home {
 	_id?: ObjectId
@@ -40,7 +40,6 @@ export class Home {
 			.findOne({ _id: new ObjectId(id) })) as ProductWithID
 	}
 	static async delete(id: string) {
-		console.log(id)
 		const db = getDB()
 		await db.collection('products').deleteOne({ _id: new ObjectId(id) })
 	}

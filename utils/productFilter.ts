@@ -6,31 +6,31 @@ export function productFilter(
 	data: ProductWithID[],
 	{ inStock, category, minPrice, maxPrice }: GetProduct
 ): ProductWithID[] {
-	if (category !== undefined) {
-		data = data.filter(product =>
-			product.category.some(
-				item => item.toLowerCase() === category.toLowerCase()
+	if (category) {
+		const categories = category.split(",")
+		categories.forEach(cat => {
+			data = data.filter(product =>
+				product.category.some(item => item.toLowerCase() === cat.toLowerCase())
 			)
-		)
+		})
 	}
 
-	if (inStock !== undefined) {
-		if (inStock !== 'true' && inStock !== 'false')
-			badQuery('Error Parsing Instock Parameter')
+	if (inStock) {
+		if (inStock !== "true" && inStock !== "false")
+			badQuery("Error Parsing Instock Parameter")
 		data = data.filter(
-			product => product.inStock === Boolean(inStock === 'true')
+			product => product.inStock === Boolean(inStock === "true")
 		)
 	}
-
-	if (minPrice !== undefined) {
+	if (minPrice) {
 		if (Number.isNaN(Number(minPrice)))
-			badQuery('Error Parsing Instock Parameter')
+			badQuery("Error Parsing Instock Parameter")
 		data = data.filter(product => product.price > Number(minPrice))
 	}
 
-	if (maxPrice !== undefined) {
+	if (maxPrice) {
 		if (Number.isNaN(Number(maxPrice)))
-			badQuery('Error Parsing Instock Parameter')
+			badQuery("Error Parsing Instock Parameter")
 		data = data.filter(product => product.price < Number(maxPrice))
 	}
 	return data ?? []

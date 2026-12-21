@@ -1,0 +1,47 @@
+<!--@noformat-->
+<%- include('./../../partials/Header') %>
+<main id="main-content" class="mx-auto min-h-dvh max-w-7xl px-4 py-8 md:py-12">
+	<div class="drawer lg:drawer-open">
+		<input id="collection-filters" type="checkbox" class="drawer-toggle lg:hidden" />
+		<div class="drawer-content min-w-0">
+			<header class="mb-8">
+				<p class="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">The Shelfora edit</p>
+				<div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+					<div>
+						<h1 class="font-display text-4xl tracking-tight sm:text-5xl">The collection</h1>
+						<p class="mt-3 max-w-xl text-base-content/70">Thoughtful finds and everyday essentials, gathered in one place.</p>
+					</div>
+					<label for="collection-filters" class="btn btn-outline min-h-12 lg:hidden">
+						<svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4" />
+						</svg>
+						Filters
+					</label>
+				</div>
+			</header>
+
+			<section aria-label="Products" class="product-grid grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+				<% locals.products.map((item)=>{ %>
+					<%- include('./../../partials/Card', item) %>
+				<% })%>
+			</section>
+			<section class="empty-state card mx-auto mt-8 max-w-xl border border-base-300 bg-base-200 p-8 text-center" aria-labelledby="empty-products-heading">
+				<svg class="mx-auto size-12 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+					<circle cx="10.5" cy="10.5" r="6.5" />
+					<path stroke-linecap="round" d="m15.5 15.5 5 5M8 10.5h5" />
+				</svg>
+				<h2 id="empty-products-heading" class="font-display text-2xl">No finds match just yet</h2>
+				<p class="text-base-content/70">Try adjusting your filters, or start again with the full collection.</p>
+				<a href="/products/all" class="btn btn-primary min-h-12">Browse the collection</a>
+			</section>
+		</div>
+		<div class="drawer-side z-40">
+			<label for="collection-filters" aria-label="Close filters" class="drawer-overlay"></label>
+			<aside class="min-h-full w-80 bg-base-100 px-5 py-8 lg:pr-8" aria-label="Product filters">
+				<label for="collection-filters" class="btn btn-ghost mb-5 min-h-11 lg:hidden">Close filters</label>
+				<%- include('./../../partials/Filter', locals.filter) %>
+			</aside>
+		</div>
+	</div>
+</main>
+<%- include('./../../partials/Footer') %>
