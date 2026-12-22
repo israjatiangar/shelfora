@@ -1,10 +1,16 @@
 <%- include('./../../partials/Header') %>
 <main id="main-content" class="mx-auto max-w-7xl space-y-16 px-4 py-8 md:py-12">
-	<a href="/products" class="btn btn-ghost min-h-11">← Back to the collection</a>
+	<a href="/products" class="btn btn-ghost min-h-11"
+		>← Back to the collection</a
+	>
 
-	<article class="grid overflow-hidden rounded-box border border-base-200 bg-base-100 lg:grid-cols-2">
-		<figure class="relative aspect-square min-h-80 bg-base-200 lg:aspect-auto lg:min-h-96">
-			<div class="absolute inset-0 grid place-items-center" aria-hidden="true">
+	<article
+		class="rounded-box border-base-200 bg-base-100 grid overflow-hidden border lg:grid-cols-2">
+		<figure
+			class="bg-base-200 relative aspect-square min-h-80 lg:aspect-auto lg:min-h-96">
+			<div
+				class="absolute inset-0 grid place-items-center"
+				aria-hidden="true">
 				<span class="badge badge-ghost">Image unavailable</span>
 			</div>
 			<img
@@ -14,15 +20,15 @@
 		</figure>
 
 		<div class="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
-			<div class="badge badge-outline uppercase tracking-widest">
+			<div class="badge badge-outline tracking-widest uppercase">
 				<%= locals.products.category[0] || 'Product' %>
 			</div>
 
-			<h1 class="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
+			<h1 class="font-display mt-5 text-4xl tracking-tight sm:text-5xl">
 				<%= locals.products.name %>
 			</h1>
 
-			<p class="mt-5 text-3xl font-semibold text-primary">
+			<p class="text-primary mt-5 text-3xl font-semibold">
 				$<%= Math.round(locals.products.price) %>
 			</p>
 
@@ -30,7 +36,7 @@
 
 			<div class="space-y-4">
 				<h2 class="text-lg font-semibold">About this find</h2>
-				<p class="leading-relaxed text-base-content/75">
+				<p class="text-base-content/75 leading-relaxed">
 					<%=locals.products.description || `No detailed description
 					available.` %>
 				</p>
@@ -38,38 +44,71 @@
 
 			<div class="mt-6 flex flex-wrap gap-2">
 				<% locals.products.category.forEach((cat)=>{ %>
-				<span class="badge badge-soft badge-secondary uppercase">#<%= cat %></span>
+				<span class="badge badge-soft badge-secondary uppercase"
+					>#<%= cat %></span
+				>
 				<% }) %>
 			</div>
 
 			<div class="mt-8 flex flex-col gap-3 sm:flex-row">
-				<button class="btn btn-outline min-h-12 flex-1">Add to Wishlist</button>
+				<button class="btn btn-outline min-h-12 flex-1">
+					Add to Wishlist
+				</button>
 				<% if(locals.products.inStock){ %>
-				<button class="btn btn-primary min-h-12 flex-1" >Add to Cart</button>
+				<button class="btn btn-primary min-h-12 flex-1">
+					Add to Cart
+				</button>
 				<% } else { %>
-					<button disabled class="btn btn-outline min-h-12 flex-1" >Currently out of Stock</button>
+				<button disabled class="btn btn-outline min-h-12 flex-1">
+					Currently out of Stock
+				</button>
 				<% } %>
 			</div>
 		</div>
 	</article>
 	<section aria-labelledby="related-products-heading">
 		<header class="mb-6">
-			<p class="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">Keep exploring</p>
-			<h2 id="related-products-heading" class="font-display text-3xl tracking-tight sm:text-4xl">You might also like</h2>
-			<p class="mt-2 text-base-content/70">A few more thoughtful finds to discover.</p>
+			<p
+				class="text-primary mb-3 text-sm font-semibold tracking-widest uppercase">
+				Keep exploring
+			</p>
+			<h2
+				id="related-products-heading"
+				class="font-display text-3xl tracking-tight sm:text-4xl">
+				You might also like
+			</h2>
+			<p class="text-base-content/70 mt-2">
+				A few more thoughtful finds to discover.
+			</p>
 		</header>
-		<div class="product-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+		<div
+			class="product-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 			<% locals.related.map((item)=>{ %> <%-
 			include('../../partials/Card',item) %> <% }) %>
 		</div>
-		<section class="empty-state card mt-6 border border-base-300 bg-base-200 p-8 text-center" aria-labelledby="empty-related-heading">
-			<svg class="mx-auto size-10 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+		<section
+			class="empty-state card border-base-300 bg-base-200 mt-6 border p-8 text-center"
+			aria-labelledby="empty-related-heading">
+			<svg
+				class="text-primary mx-auto size-10"
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				aria-hidden="true">
 				<circle cx="12" cy="12" r="8" />
 				<path stroke-linecap="round" d="M12 8v4l2.5 2.5" />
 			</svg>
-			<h3 id="empty-related-heading" class="font-display text-2xl">More good things are on the way</h3>
-			<p class="text-base-content/70">Explore the collection to find something new.</p>
-			<a href="/products/all" class="btn btn-primary min-h-12">Explore all products</a>
+			<h3 id="empty-related-heading" class="font-display text-2xl">
+				More good things are on the way
+			</h3>
+			<p class="text-base-content/70">
+				Explore the collection to find something new.
+			</p>
+			<a href="/products/all" class="btn btn-primary min-h-12"
+				>Explore all products</a
+			>
 		</section>
 	</section>
 </main>

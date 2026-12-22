@@ -1,6 +1,9 @@
-<article class="card border border-base-200 bg-base-100 transition-shadow hover:shadow-md">
-	<figure class="relative aspect-square overflow-hidden bg-base-200">
-		<div class="absolute inset-0 grid place-items-center" aria-hidden="true">
+<article
+	class="card border-base-200 bg-base-100 border transition-shadow hover:shadow-md">
+	<figure class="bg-base-200 relative aspect-square overflow-hidden">
+		<div
+			class="absolute inset-0 grid place-items-center"
+			aria-hidden="true">
 			<span class="badge badge-ghost">Image unavailable</span>
 		</div>
 		<img
@@ -18,7 +21,7 @@
 			<% } %>
 		</div>
 
-		<p class="min-h-10 line-clamp-2 text-sm text-base-content/70">
+		<p class="text-base-content/70 line-clamp-2 min-h-10 text-sm">
 			<%= locals.description || 'No description available.' %>
 		</p>
 
@@ -34,7 +37,11 @@
 			<span class="text-lg font-semibold">
 				$<%= Math.round(locals.price)%>
 			</span>
-			<a href="/products/<%= locals._id%>" class="btn btn-primary btn-sm min-h-11">View details</a>
+			<a
+				href="/products/<%= locals._id%>"
+				class="btn btn-primary btn-sm min-h-11"
+				>View details</a
+			>
 		</div>
 	</div>
 </article>
