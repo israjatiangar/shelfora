@@ -27,13 +27,20 @@ testing.
 
 - GET :
   - /: redirects to /Products
-  - /products: serves list of all products,
-    - ? : You can do queries here to filter products such as(category,inStock,
-      minPrice, maxPrice)
+  - /products: Serves the landing page of the website with products spilt into
+    categories.
+    - /all: Responds with all the products
+      - ? : You can do queries here to filter products such as (category,
+        inStock, minPrice, maxPrice)
     - /:id : serves a specific product depending on id
+  - /admin : is the admin portal of website
+    - /products: Serves all products available on the website with admin
+      controls
 - POST:
-  - /admin/products/add: you can use this route to add products via JSON, or
-    x-www-form-urlencoded
+  - /admin/products: this is the route to admi side of the website
+    - /add: admin can use this route to add products
+    - /delete: admin can use this route to delete products
+    - /update: admin can use this route to update / edit products
 
 ## Running locally
 

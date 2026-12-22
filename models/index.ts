@@ -33,11 +33,11 @@ export class Home {
 		const db = getDB()
 		return (await db.collection('products').find().toArray()) as ProductWithID[]
 	}
-	static async fetchById(id: string): Promise<ProductWithID> {
+	static async fetchById(id: string): Promise<ProductWithID | null> {
 		const db = getDB()
-		return (await db
-			.collection('products')
-			.findOne({ _id: new ObjectId(id) })) as ProductWithID
+		return await db
+			.collection<ProductWithID>('products')
+			.findOne({ _id: new ObjectId(id) })
 	}
 	static async delete(id: string) {
 		const db = getDB()
