@@ -10,7 +10,10 @@ export async function getUserHome(
 	res: Response
 ) {
 	// Use MongoDB aggregation to unwind categories and group products by category
-	const productsByCategoryAgg = await ProductsModel.aggregate([
+	const productsByCategoryAgg = await ProductsModel.aggregate<{
+		_id: string
+		products: ProductWithID[]
+	}>([
 		{ $addFields: { groupName: '$category' } },
 		{ $unwind: '$groupName' },
 		{

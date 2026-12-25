@@ -49,4 +49,4 @@ app.get(
 	}
 )
 
-startServer()
+await startServer()
