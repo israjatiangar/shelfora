@@ -28,8 +28,6 @@ export async function getUserHome(
 		productsByCategory[cat._id] = cat.products
 	})
 
-	console.log(productsByCategory)
-
 	const formatResponse = new FormatResponse(productsByCategory, {
 		path: 'products',
 		data: { title: 'Home', productsByCategory },

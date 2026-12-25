@@ -7,7 +7,7 @@ import { userRouter } from '@/routes/user.routes'
 import { adminRouter } from '@/routes/admin.routes'
 import { asyncTryCatch } from '@/utils/tryCatch'
 
-async function startServer() {
+export async function startServer() {
 	const PORT: number = 3000
 	const uri = process.env.MONGODB_URI
 
@@ -21,7 +21,7 @@ async function startServer() {
 	)
 
 	if (connectionError !== null) {
-		console.log("Couldn't Connect to Mongo Db")
+		console.error("Couldn't Connect to Mongo Db")
 		process.exit(1)
 	}
 
@@ -30,7 +30,7 @@ async function startServer() {
 	})
 }
 
-const app: Express = express()
+export const app: Express = express()
 
 app.use(express.static('public'))
 app.set('view engine', 'ejs')
