@@ -15,6 +15,8 @@ declare global {
 		inStock: boolean
 	}
 
+	type ProductSchema = Prettify<Product & { createdAt: Date; updatedAt: Date }>
+
 	type PostProduct = {
 		id?: string
 		name: string

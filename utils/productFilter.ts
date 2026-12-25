@@ -1,39 +1,22 @@
-function badQuery(msg: string) {
-	throw new Error(msg)
-}
+import { type Query } from 'mongoose'
 
 export function productFilter(
-	data: ProductWithID[],
+	data: Query<ProductWithID[], ProductWithID>,
 	{ inStock, category, minPrice, maxPrice }: GetProduct
-): ProductWithID[] {
+): Query<ProductWithID[], ProductWithID> {
 	if (category) {
 		const categories = category.split(',')
-		categories.forEach(cat => {
-			data = data.filter(product =>
-				product.category.some(
-					item => item.toLowerCase() === cat.trim().toLowerCase()
-				)
-			)
-		})
+		data.where('category').in(categories)
 	}
-
-	if (inStock) {
-		if (inStock !== 'true' && inStock !== 'false')
-			badQuery('Error Parsing Instock Parameter')
-		data = data.filter(
-			product => product.inStock === Boolean(inStock === 'true')
-		)
+	if (minPrice && !isNaN(Number(minPrice))) {
+		data.where('price').gte(Number(minPrice))
 	}
-	if (minPrice) {
-		if (Number.isNaN(Number(minPrice)))
-			badQuery('Error Parsing Instock Parameter')
-		data = data.filter(product => product.price > Number(minPrice))
+	if (maxPrice && !isNaN(Number(maxPrice))) {
+		data.where('price').lte(Number(maxPrice))
 	}
-
-	if (maxPrice) {
-		if (Number.isNaN(Number(maxPrice)))
-			badQuery('Error Parsing Instock Parameter')
-		data = data.filter(product => product.price < Number(maxPrice))
+	if (inStock !== undefined) {
+		if (inStock === 'true') data.where('inStock').equals(true)
+		if (inStock === 'false') data.where('inStock').equals(false)
 	}
-	return data ?? []
+	return data
 }

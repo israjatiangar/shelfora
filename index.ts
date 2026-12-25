@@ -1,12 +1,36 @@
-import express from 'express'
 import type { Express, Request, Response } from 'express'
 
-import { userRouter } from '@/routes/user.routes'
-import { connect } from '@/utils/db.utils'
-import { adminRouter } from '@/routes/admin.routes'
+import express from 'express'
+import mongoose from 'mongoose'
 
-const PORT: number = 3000
-export const app: Express = express()
+import { userRouter } from '@/routes/user.routes'
+import { adminRouter } from '@/routes/admin.routes'
+import { asyncTryCatch } from '@/utils/tryCatch'
+
+async function startServer() {
+	const PORT: number = 3000
+	const uri = process.env.MONGODB_URI
+
+	if (uri === undefined) {
+		console.error('MONGODB_URI is not set')
+		process.exit(1)
+	}
+
+	const [, connectionError] = await asyncTryCatch(
+		async () => await mongoose.connect(uri)
+	)
+
+	if (connectionError !== null) {
+		console.log("Couldn't Connect to Mongo Db")
+		process.exit(1)
+	}
+
+	app.listen(PORT, (): void => {
+		console.log(`Server Started at http://localhost:${PORT}`)
+	})
+}
+
+const app: Express = express()
 
 app.use(express.static('public'))
 app.set('view engine', 'ejs')
@@ -25,8 +49,4 @@ app.get(
 	}
 )
 
-await connect(() => {
-	app.listen(PORT, (): void => {
-		console.log(`Server Started at http://localhost:${PORT}`)
-	})
-})
+startServer()

@@ -1,32 +1,37 @@
 import type { Request, Response } from 'express'
 
-import { Home } from '@/models'
-import { tryCatch } from '@/utils/tryCatch'
+import { asyncTryCatch } from '@/utils/tryCatch'
 import { productFilter } from '@/utils/productFilter'
 import { FormatResponse } from '@/utils/FormatResponse'
+import { ProductsModel } from '@/models/products.model'
 
-export function deleteProduct(
+export async function deleteProduct(
 	req: Request<never, never, { id: string }, never>,
 	res: Response<{ message: string }>
 ) {
 	const id = req.body.id
 
-	const [_, err] = tryCatch(async () => Home.delete(id))
-	if (err) {
+	const [, deletionError] = await asyncTryCatch(
+		async () => await ProductsModel.findByIdAndDelete<Product>(id)
+	)
+
+	if (deletionError) {
 		res.json({ message: 'Error While Deleting data' })
-	} else res.redirect('/admin/products')
+	}
+
+	res.redirect('/admin/products')
 }
 
 export async function getAdmin(req: Request, res: Response) {
 	const productQuery = req.query
-	const data: ProductWithID[] = await Home.fetchAll()
+	const data = ProductsModel.find().lean<ProductWithID[]>()
 
-	const [filteredData, filterError] = tryCatch<ProductWithID[]>(() =>
+	const [filteredData, filterError] = await asyncTryCatch<Product[]>(() =>
 		productFilter(data, productQuery)
 	)
 
 	if (filterError !== null) {
-		res.status(400).json({ message: filterError.message })
+		res.status(400).json({ message: `Error while filtering Data` })
 		return
 	}
 
@@ -64,17 +69,14 @@ export async function postAddProduct(
 		.map(item => item.toLowerCase().trim())
 		.filter(item => item !== '')
 
-	const newProduct = new Home(
-		product.name,
-		product.image_url,
-		product.description,
-		0,
-		categories,
-		product.price,
-		product.inStock === 'on',
-		product.id
-	)
-	await newProduct.save()
+	await ProductsModel.create({
+		name: product.name,
+		image_url: product.image_url,
+		description: product.description,
+		category: categories,
+		price: product.price,
+		inStock: product.inStock === 'true',
+	})
 
 	const formatResponse = new FormatResponse(
 		{ message: 'product successfully added' },
@@ -92,14 +94,22 @@ export async function postUpdateProducts(
 ) {
 	const id = req.body.id
 	const edit = req.body.edit
-	const fetchedProduct = await Home.fetchById(String(id))
+	const fetchedProduct = await ProductsModel.findById(id)
 	if (!fetchedProduct) return
 
-	res.render('products/admin/form', {
-		title: `Edit ${fetchedProduct.name}`,
-		products: fetchedProduct,
-		edit,
-	})
+	const formatResponse = new FormatResponse(
+		{ message: 'product updated successfully' },
+		{
+			path: 'products/admin/form',
+			data: {
+				title: `Edit ${fetchedProduct.name}`,
+				products: fetchedProduct,
+				edit,
+			},
+		}
+	)
+
+	formatResponse.andSend(res)
 }
 // #endregion
 
@@ -108,29 +118,23 @@ export async function getAdminProductDetails(
 	res: Response<ProductWithID | { message: string }>
 ) {
 	const { id } = req.params
-	const fetchedProducts = await Home.fetchAll()
-	const filteredProducts = fetchedProducts.find(
-		item => item._id.toString() === id
-	)
+	const product = await ProductsModel.findById(id).lean()
 
-	if (!filteredProducts) {
+	if (!product) {
 		res.status(404).json({ message: 'No product found matching that id' })
 		return
 	}
 
-	const related = fetchedProducts.filter(product =>
-		product.category.some(
-			category =>
-				filteredProducts?.category.includes(category) &&
-				product._id !== filteredProducts._id
-		)
-	)
+	const related = await ProductsModel.where('category')
+		.in(product.category)
+		.where('_id')
+		.ne(product._id)
 
-	const formatResponse = new FormatResponse(filteredProducts, {
+	const formatResponse = new FormatResponse(product, {
 		path: 'products/admin/id',
 		data: {
-			title: `${filteredProducts?.name} Products`,
-			products: filteredProducts,
+			title: `${product?.name} at Shelfora`,
+			products: product,
 			related,
 		},
 	})

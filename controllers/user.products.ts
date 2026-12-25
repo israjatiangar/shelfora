@@ -1,26 +1,38 @@
-import type { Request, Response } from "express"
+import type { Request, Response } from 'express'
 
-import { Home } from "@/models"
-import { productFilter } from "@/utils/productFilter"
-import { tryCatch } from "@/utils/tryCatch"
-import { FormatResponse } from "@/utils/FormatResponse"
+import { productFilter } from '@/utils/productFilter'
+import { asyncTryCatch } from '@/utils/tryCatch'
+import { FormatResponse } from '@/utils/FormatResponse'
+import { ProductsModel } from '@/models/products.model'
 
 export async function getUserHome(
 	_req: Request<never, never, never, never>,
 	res: Response
 ) {
-	const allProducts: ProductWithID[] = await Home.fetchAll()
-	const productsByCategory: Record<string, ProductWithID[]> = {}
+	// Use MongoDB aggregation to unwind categories and group products by category
+	const productsByCategoryAgg = await ProductsModel.aggregate([
+		{ $addFields: { groupName: '$category' } },
+		{ $unwind: '$groupName' },
+		{
+			$group: {
+				_id: '$groupName',
+				products: { $push: '$$ROOT' },
+			},
+		},
+		{ $unset: 'products.groupName' },
+	])
 
-	allProducts.map(item => {
-		item.category.map(category => {
-			;(productsByCategory[category] ??= []).push(item)
-		})
+	// Convert aggregation result to desired object shape
+	const productsByCategory: Record<string, ProductWithID[]> = {}
+	productsByCategoryAgg.forEach(cat => {
+		productsByCategory[cat._id] = cat.products
 	})
 
+	console.log(productsByCategory)
+
 	const formatResponse = new FormatResponse(productsByCategory, {
-		path: "products",
-		data: { title: "Home", productsByCategory }
+		path: 'products',
+		data: { title: 'Home', productsByCategory },
 	})
 	formatResponse.andSend(res)
 }
@@ -30,9 +42,9 @@ export async function getProductswithQuery(
 	res: Response<ProductWithID[] | { message: string }>
 ) {
 	const productQuery = req.query
-	const data: ProductWithID[] = await Home.fetchAll()
+	const data = ProductsModel.find().lean()
 
-	const [filteredData, filterError] = tryCatch<ProductWithID[]>(() =>
+	const [filteredData, filterError] = await asyncTryCatch<Product[]>(() =>
 		productFilter(data, productQuery)
 	)
 
@@ -42,12 +54,12 @@ export async function getProductswithQuery(
 	}
 
 	const formatResponse = new FormatResponse(filteredData, {
-		path: "products/all",
+		path: 'products/all',
 		data: {
-			title: "Products List",
+			title: 'Products List',
 			products: filteredData,
-			filter: productQuery
-		}
+			filter: productQuery,
+		},
 	})
 	formatResponse.andSend(res)
 }
@@ -57,31 +69,25 @@ export async function getProductDetails(
 	res: Response<ProductWithID | { message: string }>
 ) {
 	const { id } = req.params
-	const fetchedProducts = await Home.fetchAll()
-	const filteredProducts = fetchedProducts.find(
-		item => item._id.toString() === id
-	)
+	const product = await ProductsModel.findById(id)
 
-	if (!filteredProducts) {
-		res.status(404).json({ message: "No product found matching that id" })
+	if (!product) {
+		res.status(404).json({ message: 'No product found matching that id' })
 		return
 	}
 
-	const related = fetchedProducts.filter(product =>
-		product.category.some(
-			category =>
-				filteredProducts?.category.includes(category) &&
-				product._id !== filteredProducts._id
-		)
-	)
+	const related = await ProductsModel.where('category')
+		.in(product.category)
+		.where('_id')
+		.ne(product._id)
 
-	const formatResponse = new FormatResponse(filteredProducts, {
-		path: "products/id",
+	const formatResponse = new FormatResponse(product, {
+		path: 'products/id',
 		data: {
-			title: `${filteredProducts?.name} Products`,
-			products: filteredProducts,
-			related
-		}
+			title: `${product?.name} at Shelfora`,
+			products: product,
+			related,
+		},
 	})
 	formatResponse.andSend(res)
 }
