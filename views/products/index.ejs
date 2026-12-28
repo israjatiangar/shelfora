@@ -56,7 +56,6 @@
 
 		<div class="category-list space-y-10">
 		<% for (let [i,[categoryName, products]] of Object.entries(locals.productsByCategory).entries()) { %>
-			<% if (i ===4) break %>
 			<section aria-labelledby="heading-<%= categoryName.toLowerCase().replace(/\s+/g, '-') %>" class="space-y-4">
 				<header class="flex items-end justify-between gap-4 border-b border-base-300 pb-4">
 					<h3 id="heading-<%= categoryName.toLowerCase().replace(/\s+/g, '-') %>" class="font-display text-2xl tracking-tight capitalize sm:text-3xl">

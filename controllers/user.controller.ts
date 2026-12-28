@@ -23,7 +23,7 @@ export async function getUserHome(
 			},
 		},
 		{ $unset: 'products.groupName' },
-	])
+	]).limit(5)
 
 	// Convert aggregation result to desired object shape
 	const productsByCategory: Record<string, ProductWithID[]> = {}

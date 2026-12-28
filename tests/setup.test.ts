@@ -32,7 +32,8 @@ afterAll(async () => {
 	server.close()
 })
 
-export const names = (arr: Product[]) => arr.map(item => item.name)
+export const names = (arr: Product[] | ProductWithID[]): string[] =>
+	arr.map(item => item.name)
 
 export const getProducts = async (query = '') => {
 	const res = await fetch(`${BASE_URL.all}/${query}`)

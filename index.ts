@@ -7,7 +7,6 @@ import { userRouter } from '@/routes/user.routes'
 import { adminRouter } from '@/routes/admin.routes'
 import { asyncTryCatch } from '@/utils/tryCatch'
 import { authRouter } from './routes/auth.routes'
-import { Cookie } from 'express-session'
 
 export async function startServer() {
 	const PORT: number = 3000
