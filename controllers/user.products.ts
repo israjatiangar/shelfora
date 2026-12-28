@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express'
+import type { NextFunction, Request, Response } from 'express'
 
 import { productFilter } from '@/utils/productFilter'
 import { asyncTryCatch } from '@/utils/tryCatch'
@@ -40,7 +40,8 @@ export async function getUserHome(
 
 export async function getProductswithQuery(
 	req: Request<never, never, never, GetProduct>,
-	res: Response<ProductWithID[] | { message: string }>
+	res: Response<ProductWithID[] | { message: string }>,
+	next: NextFunction
 ) {
 	const productQuery = req.query
 	const data = ProductsModel.find().lean()
@@ -51,7 +52,7 @@ export async function getProductswithQuery(
 
 	if (filterError !== null) {
 		res.status(400).json({ message: filterError.message })
-		return null
+		return next()
 	}
 
 	const formatResponse = new FormatResponse(filteredData, {
@@ -67,15 +68,15 @@ export async function getProductswithQuery(
 
 export async function getProductDetails(
 	req: Request<{ id: string }>,
-	res: Response<ProductWithID | { message: string }>
+	res: Response<ProductWithID | { message: string }>,
+	next: NextFunction
 ) {
 	const { id } = req.params
-	const product = await ProductsModel.findById(id)
+	const [product, productNotFound] = await asyncTryCatch<ProductWithID | null>(
+		async () => await ProductsModel.findById(id).lean()
+	)
 
-	if (!product) {
-		res.status(404).json({ message: 'No product found matching that id' })
-		return
-	}
+	if (productNotFound !== null || !product) return next()
 
 	const related = await ProductsModel.where('category')
 		.in(product.category)

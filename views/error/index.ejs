@@ -1,0 +1,14 @@
+<%- include('../partials/Header') %>
+<main id="main-content" class="mx-auto min-h-dvh max-w-2xl flex flex-col items-center justify-center px-4 py-16">
+  <section class="card bg-base-200 border border-base-300 p-10 text-center space-y-6">
+    <svg class="mx-auto size-16 text-error" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" aria-hidden="true" role="img" focusable="false">
+      <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="3"/>
+      <path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 14v12"/>
+      <circle cx="24" cy="34" r="2" fill="currentColor"/>
+    </svg>
+    <h1 class="font-display text-3xl sm:text-4xl text-error">Something went wrong</h1>
+    <p class="text-base-content/70">Sorry, we couldn't process your request.<br>Please try again or return to the homepage.</p>
+    <a href="/products" class="btn btn-primary min-h-12">Go to Home</a>
+  </section>
+</main>
+<%- include('../partials/Footer') %>

@@ -43,9 +43,9 @@ app.get('/', (_req, res) => {
 })
 
 app.get(
-	'/{*wildcard}',
+	'/*wildcard',
 	(_req: Request, res: Response<{ message: string }>): void => {
-		res.status(404).json({ message: '404 Not Found' })
+		res.status(404).render('error')
 	}
 )
 
