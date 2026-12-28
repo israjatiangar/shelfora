@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+
 import { products } from '@/data/products.db'
 import { getProducts, names } from '@/tests/setup.test'
 
@@ -14,7 +15,7 @@ async function expectedProducts(
 	expect(names(body)).toEqual(names(match))
 }
 
-describe('GET /products', () => {
+describe('GET /products/all', () => {
 	it('expects Price below 50', async () => {
 		await expectedProducts('?maxPrice=50', (item: Product) => item.price <= 50)
 	})
@@ -32,6 +33,6 @@ describe('GET /products', () => {
 
 	it('returns nothing when minPrice is greater than maxPrice', async () => {
 		const body = await getProducts('?minPrice=60&maxPrice=20')
-		expect(body.length).toEqual(0)
+		expect(body).toBeEmpty()
 	})
 })

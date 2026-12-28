@@ -44,11 +44,16 @@
 			>
 		</div>
 		<div class="dropdown dropdown-end self-end">
-			<button type="button" class="btn btn-ghost btn-sm min-h-11">
+			<button
+				type="button"
+				class="btn btn-ghost btn-sm min-h-11"
+				aria-haspopup="menu"
+				aria-expanded="false">
 				Manage
 			</button>
 			<ul
-				class="menu dropdown-content rounded-box border-base-200 bg-base-100 z-10 mt-2 w-56 border p-2 shadow-lg">
+				class="menu dropdown-content rounded-box border-base-200 bg-base-100 z-10 mt-2 w-56 border p-2 shadow-lg"
+				role="menu">
 				<li>
 					<form
 						class="block p-0"
@@ -61,14 +66,18 @@
 						<input name="edit" type="hidden" value="true" />
 						<button
 							class="m-0 min-h-11 w-full p-4 text-left"
-							type="submit">
+							type="submit"
+							role="menuitem">
 							Edit product
 						</button>
 					</form>
 				</li>
 				<li>
 					<details>
-						<summary class="text-error min-h-11 content-center p-4">
+						<summary
+							class="text-error min-h-11 content-center p-4"
+							role="menuitem"
+							aria-haspopup="dialog">
 							Delete
 						</summary>
 						<p class="px-3 py-2 text-sm">
