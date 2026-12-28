@@ -16,18 +16,19 @@ export const BASE_URL = {
 	delete: `http://localhost:${STARBOARD}/admin/products/delete`,
 	all: `http://localhost:${STARBOARD}/products/all`,
 	id: `http://localhost:${STARBOARD}/products`,
+	login: `http://localhost:${STARBOARD}/auth/login`,
 } as const
 
 beforeAll(async () => {
 	await ProductsModel.insertMany(products)
-	console.log(performance.now() - start)
+	console.log('Test DB loaded in: ', performance.now() - start)
 	server = app.listen(STARBOARD)
 	console.log(`testing on http://localhost:${STARBOARD}`)
 })
 
 afterAll(async () => {
 	await ProductsModel.deleteMany({})
-	console.log(performance.now() - start)
+	console.log('Completed all Tests in: ', performance.now() - start)
 	server.close()
 })
 

@@ -1,4 +1,4 @@
-import type { Express, Request, Response } from 'express'
+import type { Express, NextFunction, Request, Response } from 'express'
 
 import express from 'express'
 import mongoose from 'mongoose'
@@ -6,6 +6,8 @@ import mongoose from 'mongoose'
 import { userRouter } from '@/routes/user.routes'
 import { adminRouter } from '@/routes/admin.routes'
 import { asyncTryCatch } from '@/utils/tryCatch'
+import { authRouter } from './routes/auth.routes'
+import { Cookie } from 'express-session'
 
 export async function startServer() {
 	const PORT: number = 3000
@@ -32,9 +34,25 @@ export async function startServer() {
 
 export const app: Express = express()
 
+declare global {
+	namespace Express {
+		interface Request {
+			isLoggedIn?: boolean
+		}
+	}
+}
+
+app.use((req: Request, res: Response, next: NextFunction) => {
+	req.isLoggedIn =
+		req.get('Cookie')?.split('; ').includes('isLoggedIn=true') ?? false
+	res.locals.isLoggedIn = req.isLoggedIn
+	next()
+})
+
 app.use(express.static('public'))
 app.set('view engine', 'ejs')
 
+app.use('/auth', authRouter)
 app.use('/products', userRouter)
 app.use('/admin', adminRouter)
 

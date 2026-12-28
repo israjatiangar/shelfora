@@ -1,3 +1,10 @@
+import {
+	authLogin,
+	authLoginPage,
+	authLogout,
+} from '@/controllers/auth.controller'
 import { Router } from 'express'
 
-const authRouter = Router()
+export const authRouter = Router()
+authRouter.route('/login').get(authLoginPage).post(authLogin)
+authRouter.use('/logout', authLogout)

@@ -14,6 +14,11 @@
 				>All Products</a
 			>
 			<a href="/admin/products" class="btn btn-ghost min-h-11">Admin</a>
+			<% if(locals?.isLoggedIn === true){ %>
+			<a href="/auth/logout" class="btn btn-error min-h-11">Logout</a>
+			<% }else{ %>
+			<a href="/auth/login" class="btn btn-primary min-h-11">Login</a>
+			<% } %>
 		</div>
 		<details class="dropdown dropdown-end md:hidden">
 			<summary

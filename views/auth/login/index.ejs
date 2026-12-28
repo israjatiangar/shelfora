@@ -1,0 +1,60 @@
+<%- include('../../partials/Header') %>
+<main
+	id="main-content"
+	class="mx-auto flex max-w-7xl justify-center px-4 py-12 md:py-16">
+	<section
+		class="card border-base-200 bg-base-100 w-full max-w-md border shadow-sm"
+		aria-labelledby="login-heading">
+		<div class="card-body gap-6 p-6 sm:p-8">
+			<header class="space-y-3">
+				<p class="badge badge-secondary badge-soft">Welcome back</p>
+				<h1
+					id="login-heading"
+					class="font-display text-3xl tracking-tight sm:text-4xl">
+					Sign in to Shelfora
+				</h1>
+				<p class="text-base-content/70">
+					Sign in to continue to your account.
+				</p>
+			</header>
+
+			<form action="/auth/login" method="post" class="space-y-6">
+				<fieldset class="fieldset gap-3">
+					<legend class="fieldset-legend text-base font-semibold">
+						Account details
+					</legend>
+
+					<label for="email" class="label">Email</label>
+					<input
+						id="email"
+						name="email"
+						type="email"
+						class="input w-full"
+						autocomplete="email"
+						spellcheck="false"
+						enterkeyhint="next"
+						placeholder="someone@example.eg"
+						required />
+
+					<label for="password" class="label">Password</label>
+					<input
+						id="password"
+						name="password"
+						type="password"
+						class="input w-full"
+						autocomplete="current-password"
+						enterkeyhint="done"
+						minlength="8"
+						required />
+				</fieldset>
+
+				<button
+					type="submit"
+					class="btn btn-primary btn-block min-h-12">
+					Sign in
+				</button>
+			</form>
+		</div>
+	</section>
+</main>
+<%- include('../../partials/Footer') %>
