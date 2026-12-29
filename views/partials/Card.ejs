@@ -38,10 +38,68 @@
 				$<%= Math.round(locals.price)%>
 			</span>
 			<a
-				href="/products/<%= locals._id%>"
+				href="<%- locals.isAdmin ? '/admin' : '' -%>/products/<%= locals._id%>"
 				class="btn btn-primary btn-sm min-h-11"
 				>View details</a
 			>
 		</div>
+
+		<% if(locals.isAdmin){ %>
+		<div class="dropdown dropdown-end self-end">
+			<button
+				type="button"
+				class="btn btn-ghost btn-sm min-h-11"
+				aria-haspopup="menu"
+				aria-expanded="false">
+				Manage
+			</button>
+			<ul
+				class="menu dropdown-content rounded-box border-base-200 bg-base-100 z-10 mt-2 w-56 border p-2 shadow-lg"
+				role="menu">
+				<li>
+					<form
+						class="block p-0"
+						action="/admin/products/update"
+						method="POST">
+						<input
+							name="id"
+							type="hidden"
+							value="<%= locals._id %>" />
+						<input name="edit" type="hidden" value="true" />
+						<button
+							class="m-0 min-h-11 w-full p-4 text-left"
+							type="submit"
+							role="menuitem">
+							Edit product
+						</button>
+					</form>
+				</li>
+				<li>
+					<details>
+						<summary
+							class="text-error min-h-11 content-center p-4"
+							role="menuitem"
+							aria-haspopup="dialog">
+							Delete
+						</summary>
+						<p class="px-3 py-2 text-sm">
+							This action cannot be undone.
+						</p>
+						<form action="/admin/products/delete" method="POST">
+							<input
+								name="id"
+								type="hidden"
+								value="<%=locals._id%>" />
+							<button
+								class="btn btn-error btn-sm min-h-11 w-full"
+								type="submit">
+								Confirm delete
+							</button>
+						</form>
+					</details>
+				</li>
+			</ul>
+		</div>
+		<% } %>
 	</div>
 </article>

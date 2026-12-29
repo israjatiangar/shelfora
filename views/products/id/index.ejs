@@ -50,18 +50,51 @@
 				<% }) %>
 			</div>
 
-			<div class="mt-8 flex flex-col gap-3 sm:flex-row">
-				<button class="btn btn-outline min-h-12 flex-1">
+			<div class="mt-8 grid gap-3 sm:grid-cols-2">
+				<button class="btn btn-outline min-h-12">
 					Add to Wishlist
 				</button>
-				<% if(locals.products.inStock){ %>
-				<button class="btn btn-primary min-h-12 flex-1">
-					Add to Cart
-				</button>
+				<% if(locals.isInCart){ %>
+				<form class="w-full" action="/cart/delete" method="post">
+					<input
+						type="hidden"
+						name="productId"
+						value="<%= locals.products._id %>" />
+					<button class="btn btn-error btn-block min-h-12">
+						Remove from Cart
+					</button>
+				</form>
 				<% } else { %>
-				<button disabled class="btn btn-outline min-h-12 flex-1">
-					Currently out of Stock
-				</button>
+				<form class="w-full" action="/cart/add" method="post">
+					<input
+						type="hidden"
+						name="productId"
+						value="<%= locals.products._id %>" />
+					<button class="btn btn-primary btn-block min-h-12">
+						Add to Cart
+					</button>
+				</form>
+				<% } %> <% if(locals.isAdmin){ %>
+				<form action="/admin/products/update" method="POST">
+					<input
+						type="hidden"
+						name="id"
+						value="<%= locals.products._id %>" />
+					<input type="hidden" name="edit" value="true" />
+					<button class="btn btn-warning min-h-12 w-full">
+						Edit product
+					</button>
+				</form>
+				<form action="/admin/products/delete" method="POST">
+					<input
+						type="hidden"
+						name="id"
+						value="<%= locals.products._id %>" />
+					<input type="hidden" name="edit" value="true" />
+					<button class="btn btn-error min-h-12 w-full">
+						Delete product
+					</button>
+				</form>
 				<% } %>
 			</div>
 		</div>

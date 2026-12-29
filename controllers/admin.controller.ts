@@ -4,6 +4,7 @@ import { asyncTryCatch } from '@/utils/tryCatch'
 import { productFilter } from '@/utils/productFilter'
 import { FormatResponse } from '@/utils/FormatResponse'
 import { ProductsModel } from '@/models/products.model'
+import { CartModel } from '@/models/carts.model'
 
 export async function deleteProduct(
 	req: Request<never, never, { id: string }, never>,
@@ -12,7 +13,7 @@ export async function deleteProduct(
 	const id = req.body.id
 
 	const [, deletionError] = await asyncTryCatch(
-		async () => await ProductsModel.findByIdAndDelete<Product>(id)
+		async () => await ProductsModel.deleteOne({ _id: id })
 	)
 
 	if (deletionError) {
@@ -36,7 +37,7 @@ export async function getAdmin(req: Request, res: Response) {
 	}
 
 	const formatResponse = new FormatResponse(filteredData, {
-		path: 'products/admin',
+		path: 'products/all',
 		data: { title: 'Products', products: filteredData, filter: productQuery },
 	})
 	formatResponse.andSend(res)
@@ -124,18 +125,21 @@ export async function getAdminProductDetails(
 		res.status(404).json({ message: 'No product found matching that id' })
 		return
 	}
+	const isInCart = (await CartModel.exists({ productId: id })) !== null
 
 	const related = await ProductsModel.where('category')
 		.in(product.category)
 		.where('_id')
 		.ne(product._id)
+		.lean()
 
 	const formatResponse = new FormatResponse(product, {
-		path: 'products/admin/id',
+		path: 'products/id',
 		data: {
 			title: `${product?.name} at Shelfora`,
 			products: product,
 			related,
+			isInCart,
 		},
 	})
 	formatResponse.andSend(res)

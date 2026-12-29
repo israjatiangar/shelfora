@@ -4,6 +4,7 @@ import { productFilter } from '@/utils/productFilter'
 import { asyncTryCatch } from '@/utils/tryCatch'
 import { FormatResponse } from '@/utils/FormatResponse'
 import { ProductsModel } from '@/models/products.model'
+import { CartModel } from '@/models/carts.model'
 
 export async function getUserHome(
 	_req: Request<never, never, never, never>,
@@ -78,10 +79,13 @@ export async function getProductDetails(
 
 	if (productNotFound !== null || !product) return next()
 
+	const isInCart = (await CartModel.exists({ productId: id })) !== null
+
 	const related = await ProductsModel.where('category')
 		.in(product.category)
 		.where('_id')
 		.ne(product._id)
+		.lean()
 
 	const formatResponse = new FormatResponse(product, {
 		path: 'products/id',
@@ -89,6 +93,7 @@ export async function getProductDetails(
 			title: `${product?.name} at Shelfora`,
 			products: product,
 			related,
+			isInCart,
 		},
 	})
 	formatResponse.andSend(res)

@@ -1,5 +1,6 @@
 import type { Prettify } from '@/types/global'
 import { Model, Schema, model } from 'mongoose'
+import { CartModel } from './carts.model'
 
 const productsSchema = new Schema<Prettify<ProductSchema>>({
 	name: {
@@ -40,6 +41,11 @@ const productsSchema = new Schema<Prettify<ProductSchema>>({
 		type: Date,
 		default: () => Date.now(),
 	},
+})
+
+productsSchema.pre('deleteOne', async function () {
+	const productId = await this.getQuery()._id
+	if (productId) await CartModel.deleteOne({ productId: productId })
 })
 
 export const ProductsModel: Model<ProductSchema> = model<ProductSchema>(

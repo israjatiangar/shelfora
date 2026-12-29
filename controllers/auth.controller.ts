@@ -4,12 +4,12 @@ export function authLoginPage(_req: Request, res: Response) {
 	res.render('auth/login', { title: 'Sign in | Shelfora' })
 }
 
-export function authLogin(_req: Request, res: Response) {
-	res.cookie('isLoggedIn', true)
+export function authLogin(req: Request, res: Response) {
+	req.session.isLoggedIn = true
 	res.redirect('/')
 }
 
-export function authLogout(_req: Request, res: Response) {
-	res.clearCookie('isLoggedIn')
+export function authLogout(req: Request, res: Response) {
+	req.session.isLoggedIn = false
 	res.redirect('/')
 }

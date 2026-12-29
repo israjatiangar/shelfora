@@ -1,4 +1,4 @@
-import express, { Router } from 'express'
+import { Router } from 'express'
 
 import {
 	deleteProduct,
@@ -10,8 +10,11 @@ import {
 } from '@/controllers/admin.controller'
 
 export const adminRouter: Router = Router()
-adminRouter.use(express.urlencoded({ extended: true }))
-adminRouter.use(express.json())
+
+adminRouter.use((_req, res, next) => {
+	res.locals.isAdmin = true
+	next()
+})
 
 adminRouter.get('/products', getAdmin)
 adminRouter.route('/products/add').get(getAddProducts).post(postAddProduct)

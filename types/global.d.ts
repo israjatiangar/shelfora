@@ -1,8 +1,15 @@
 import type { WithId } from 'mongodb'
+import type { SessionData } from 'express-session'
 
 type Prettify<T> = {
 	[K in keyof T]: T[K]
 } & {}
+
+declare module 'express-session' {
+	interface SessionData {
+		isLoggedIn: boolean
+	}
+}
 
 declare global {
 	type Product = {

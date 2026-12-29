@@ -42,6 +42,11 @@
 				<li>
 					<a href="/admin/products" class="px-4 py-2">Admin</a>
 				</li>
+				<% if(locals?.isLoggedIn === true){ %>
+				<a href="/auth/logout" class="btn btn-error min-h-11">Logout</a>
+				<% }else{ %>
+				<a href="/auth/login" class="btn btn-primary min-h-11">Login</a>
+				<% } %>
 			</ul>
 		</details>
 	</nav>
