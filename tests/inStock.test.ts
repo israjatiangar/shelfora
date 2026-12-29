@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-
 import { getProducts, names } from '@/tests/setup.test'
 import { products } from '@/data/products.db'
 

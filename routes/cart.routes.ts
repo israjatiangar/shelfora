@@ -1,6 +1,6 @@
-import { CartModel } from '@/models/carts.model'
 import { Router } from 'express'
 import { ObjectId } from 'mongodb'
+import { CartModel } from '@/models/carts.model'
 
 export const cartRouter = Router()
 

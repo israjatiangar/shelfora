@@ -1,6 +1,7 @@
 import type { Prettify } from '@/types/global'
+
 import { Model, Schema, model } from 'mongoose'
-import { CartModel } from './carts.model'
+import { CartModel } from '@/models/carts.model'
 
 const productsSchema = new Schema<Prettify<ProductSchema>>({
 	name: {

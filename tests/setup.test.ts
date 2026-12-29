@@ -1,5 +1,4 @@
 import { beforeAll, afterAll, expect } from 'bun:test'
-
 import { products } from '@/data/products.db'
 import { app } from '@/index'
 import { ProductsModel } from '@/models/products.model'

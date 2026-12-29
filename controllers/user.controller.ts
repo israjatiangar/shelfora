@@ -1,5 +1,4 @@
 import type { NextFunction, Request, Response } from 'express'
-
 import { productFilter } from '@/utils/productFilter'
 import { asyncTryCatch } from '@/utils/tryCatch'
 import { FormatResponse } from '@/utils/FormatResponse'

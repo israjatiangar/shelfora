@@ -4,7 +4,7 @@ type Cart = {
 	productId: Types.ObjectId
 }
 
-const CartSchema: Schema<Cart> = new Schema<Cart>({
+const CartSchema = new Schema<Cart>({
 	productId: {
 		type: Schema.Types.ObjectId,
 		ref: 'ProductsModel',

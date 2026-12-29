@@ -4,14 +4,13 @@ import express from 'express'
 import session from 'express-session'
 import mongoose from 'mongoose'
 import MongoStore from 'connect-mongo'
-
 import { userRouter } from '@/routes/user.routes'
 import { adminRouter } from '@/routes/admin.routes'
 import { asyncTryCatch } from '@/utils/tryCatch'
-import { authRouter } from './routes/auth.routes'
-import { ProductsModel } from './models/products.model'
-import { products } from './data/products.db'
-import { cartRouter } from './routes/cart.routes'
+import { authRouter } from '@/routes/auth.routes'
+import { ProductsModel } from '@/models/products.model'
+import { products } from '@/data/products.db'
+import { cartRouter } from '@/routes/cart.routes'
 
 const PORT: number = 3000
 const uri = process.env.MONGODB_URI

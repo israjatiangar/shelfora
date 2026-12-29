@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-
 import { testProduct } from '@/data/testProduct.db'
 import { ProductsModel } from '@/models/products.model'
-import { BASE_URL } from './setup.test'
+import { BASE_URL } from '@/tests/setup.test'
 
 describe('POST /admin/products/add', () => {
 	it('Adds a Product to a DataBase Properly', async () => {
