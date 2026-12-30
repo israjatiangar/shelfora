@@ -1,22 +1,23 @@
+import { zodFilterSchema } from '@/schema/filter.schema'
 import { type Query } from 'mongoose'
+import z from 'zod'
+
+
 
 export function productFilter(
 	data: Query<ProductWithID[], ProductWithID>,
-	{ inStock, category, minPrice, maxPrice }: GetProduct
+	filter: inputFilter
 ): Query<ProductWithID[], ProductWithID> {
-	if (category) {
-		const categories = category.split(',')
-		data.where('category').in(categories)
-	}
-	if (minPrice && !isNaN(Number(minPrice))) {
-		data.where('price').gte(Number(minPrice))
-	}
-	if (maxPrice && !isNaN(Number(maxPrice))) {
-		data.where('price').lte(Number(maxPrice))
-	}
-	if (inStock !== undefined) {
-		if (inStock === 'true') data.where('inStock').equals(true)
-		if (inStock === 'false') data.where('inStock').equals(false)
-	}
+	const {
+		category,
+		minPrice,
+		maxPrice,
+		inStock,
+	}: z.output<typeof zodFilterSchema> = zodFilterSchema.parse(filter)
+	if (category) data.where('category').in(category)
+	if (minPrice) data.where('price').gte(minPrice)
+	if (maxPrice) data.where('price').lte(maxPrice)
+	if (inStock) data.where('inStock').equals(inStock === 'true')
+
 	return data
 }

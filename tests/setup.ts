@@ -2,6 +2,7 @@ import { beforeAll, afterAll, expect } from 'bun:test'
 import { products } from '@/data/products.db'
 import { app } from '@/index'
 import { ProductsModel } from '@/models/products.model'
+import { zodProductSchema } from '@/schema/products.schema'
 
 const start = performance.now()
 
@@ -19,7 +20,10 @@ export const BASE_URL = {
 } as const
 
 beforeAll(async () => {
-	await ProductsModel.insertMany(products)
+	const parsedProducts = products.map(product =>
+		zodProductSchema.parse(product)
+	)
+	await ProductsModel.insertMany(parsedProducts)
 	console.log('Test DB loaded in: ', performance.now() - start)
 	server = app.listen(STARBOARD)
 	console.log(`testing on http://localhost:${STARBOARD}`)
@@ -31,10 +35,10 @@ afterAll(async () => {
 	server.close()
 })
 
-export const names = (arr: Product[] | ProductWithID[]): string[] =>
-	arr.map(item => item.name)
+export const names = (arr: { name: string }[]): string[] =>
+	arr.map(item => item.name).sort()
 
-export const getProducts = async (query = '') => {
+export const getTestProducts = async (query = '') => {
 	const res = await fetch(`${BASE_URL.all}/${query}`)
 	expect(res.status).toBe(200)
 	return (await res.json()) as Product[]

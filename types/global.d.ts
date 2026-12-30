@@ -12,17 +12,11 @@ declare module 'express-session' {
 }
 
 declare global {
-	type Product = {
-		name: string
-		image_url: string
-		description?: string
-		rating?: number
-		category: string[]
-		price: number
-		inStock: boolean
+	namespace Express {
+		interface Request {
+			isLoggedIn?: boolean
+		}
 	}
-
-	type ProductSchema = Prettify<Product & { createdAt: Date; updatedAt: Date }>
 
 	type PostProduct = {
 		id?: string
@@ -45,7 +39,7 @@ declare global {
 		categories: string[]
 	}
 
-	type Render =
+	type PageInfo =
 		| {
 				path: string
 				data: {}

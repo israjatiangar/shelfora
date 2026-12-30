@@ -1,37 +1,34 @@
 import { describe, expect, it } from 'bun:test'
 import { products } from '@/data/products.db'
-import { getProducts, names } from '@/tests/setup.test'
+import { getTestProducts, names } from '@/tests/setup'
 
 async function expectedProducts(
 	query: string,
-	filterLogic: (item: Product) => boolean
+	filterLogic: (product: { price: number }) => boolean
 ) {
 	const match = products.filter(filterLogic)
 	expect(match.length).toBeGreaterThan(0)
 	expect(match.length).toBeLessThan(products.length)
 
-	const body = await getProducts(query)
+	const body = await getTestProducts(query)
 	expect(names(body)).toEqual(names(match))
 }
 
 describe('GET /products/all', () => {
-	it('expects Price below 50', async () => {
-		await expectedProducts('?maxPrice=50', (item: Product) => item.price <= 50)
-	})
-
-	it('expects Price above 50', async () => {
-		await expectedProducts('?minPrice=50', (item: Product) => item.price >= 50)
-	})
-
-	it('expects Price above 20 and below 60', async () => {
-		await expectedProducts(
+	it.each([
+		['?maxPrice=50', (product: { price: number }) => product.price <= 50],
+		['?minPrice=50', (product: { price: number }) => product.price >= 50],
+		[
 			'?minPrice=20&maxPrice=60',
-			(item: Product) => item.price >= 20 && item.price <= 60
-		)
+			(product: { price: number }) =>
+				product.price >= 20 && product.price <= 60,
+		],
+	])('filters products by price %s', async (query, tests) => {
+		await expectedProducts(query, tests)
 	})
 
 	it('returns nothing when minPrice is greater than maxPrice', async () => {
-		const body = await getProducts('?minPrice=60&maxPrice=20')
-		expect(body).toBeEmpty()
+		const productsArray = await getTestProducts('?minPrice=60&maxPrice=20')
+		expect(productsArray).toBeEmpty()
 	})
 })

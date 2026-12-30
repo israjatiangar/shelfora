@@ -2,17 +2,7 @@ import type { Prettify } from '@/types/global'
 
 import { model, Schema, Model } from 'mongoose'
 
-type UserSchema = {
-	name: string
-	username: string
-	email: string
-	mobileNo: Number
-	password: string
-	isAdmin: boolean
-	createdAt: Date
-}
-
-const userSchema = new Schema<Prettify<UserSchema>>({
+const DBUserSchema = new Schema<Prettify<User>>({
 	name: {
 		type: String,
 		required: true,
@@ -47,7 +37,4 @@ const userSchema = new Schema<Prettify<UserSchema>>({
 	},
 })
 
-export const userModel: Model<UserSchema> = model<UserSchema>(
-	'users',
-	userSchema
-)
+export const userModel: Model<User> = model<User>('users', DBUserSchema)

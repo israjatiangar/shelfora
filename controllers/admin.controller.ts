@@ -1,45 +1,15 @@
 import type { Request, Response } from 'express'
-import { asyncTryCatch } from '@/utils/tryCatch'
-import { productFilter } from '@/utils/productFilter'
-import { FormatResponse } from '@/utils/FormatResponse'
+import { sendFormattedResponse } from '@/utils/sendFormattedResponse'
 import { ProductsModel } from '@/models/products.model'
-import { CartModel } from '@/models/carts.model'
+import { zodProductSchema } from '@/schema/products.schema'
 
 export async function deleteProduct(
 	req: Request<never, never, { id: string }, never>,
 	res: Response<{ message: string }>
 ) {
 	const id = req.body.id
-
-	const [, deletionError] = await asyncTryCatch(
-		async () => await ProductsModel.deleteOne({ _id: id })
-	)
-
-	if (deletionError) {
-		res.json({ message: 'Error While Deleting data' })
-	}
-
+	await ProductsModel.deleteOne({ _id: id })
 	res.redirect('/admin/products')
-}
-
-export async function getAdmin(req: Request, res: Response) {
-	const productQuery = req.query
-	const data = ProductsModel.find().lean<ProductWithID[]>()
-
-	const [filteredData, filterError] = await asyncTryCatch<Product[]>(() =>
-		productFilter(data, productQuery)
-	)
-
-	if (filterError !== null) {
-		res.status(400).json({ message: `Error while filtering Data` })
-		return
-	}
-
-	const formatResponse = new FormatResponse(filteredData, {
-		path: 'products/all',
-		data: { title: 'Products', products: filteredData, filter: productQuery },
-	})
-	formatResponse.andSend(res)
 }
 
 // #region AddProducts
@@ -49,97 +19,41 @@ export function getAddProducts(_req: Request, res: Response) {
 }
 
 export async function postAddProduct(
-	req: Request<never, never, never, PostProduct>,
+	req: Request<never, never, ProductInput, never>,
 	res: Response
 ) {
-	if (!req.body) return
-	const product: PostProduct = req.body
+	const product = zodProductSchema.parse(req.body)
+	const productModel = new ProductsModel(product)
+	const reqBodyHasId = (req.body._id ?? null) !== null
+	if (reqBodyHasId) await productModel.updateOne(product)
+	else await productModel.save()
 
-	if (
-		product.name === '' ||
-		product.price <= 0 ||
-		Number.isNaN(product.price) ||
-		product.category === ''
-	) {
-		return
-	}
+	const jsonResponse = { message: 'product successfully added' }
+	const PageRedirect = { redirect: '/admin/products' }
 
-	const categories: Array<string> = product.category
-		?.split(',')
-		.map(item => item.toLowerCase().trim())
-		.filter(item => item !== '')
-
-	await ProductsModel.create({
-		name: product.name,
-		image_url: product.image_url,
-		description: product.description,
-		category: categories,
-		price: product.price,
-		inStock: product.inStock === 'true',
-	})
-
-	const formatResponse = new FormatResponse(
-		{ message: 'product successfully added' },
-		{ redirect: '/admin/products' }
-	)
-
-	formatResponse.andSend(res)
+	sendFormattedResponse(res, jsonResponse, PageRedirect)
 }
 // #endregion
 
 // #region Edit Products
 export async function postUpdateProducts(
-	req: Request<never, never, { id: string; edit: string }, never>,
+	req: Request<never, never, { _id: string; edit: string }, never>,
 	res: Response
 ) {
-	const id = req.body.id
+	const id = req.body._id
 	const edit = req.body.edit
 	const fetchedProduct = await ProductsModel.findById(id)
 	if (!fetchedProduct) return
 
-	const formatResponse = new FormatResponse(
-		{ message: 'product updated successfully' },
-		{
-			path: 'products/admin/form',
-			data: {
-				title: `Edit ${fetchedProduct.name}`,
-				products: fetchedProduct,
-				edit,
-			},
-		}
-	)
-
-	formatResponse.andSend(res)
+	const jsonResponse = { message: 'product updated successfully' }
+	const pageInfo = {
+		path: 'products/admin/form',
+		data: {
+			title: `Edit ${fetchedProduct.name}`,
+			products: fetchedProduct,
+			edit,
+		},
+	}
+	sendFormattedResponse(res, jsonResponse, pageInfo)
 }
 // #endregion
-
-export async function getAdminProductDetails(
-	req: Request<{ id: string }>,
-	res: Response<ProductWithID | { message: string }>
-) {
-	const { id } = req.params
-	const product = await ProductsModel.findById(id).lean()
-
-	if (!product) {
-		res.status(404).json({ message: 'No product found matching that id' })
-		return
-	}
-	const isInCart = (await CartModel.exists({ productId: id })) !== null
-
-	const related = await ProductsModel.where('category')
-		.in(product.category)
-		.where('_id')
-		.ne(product._id)
-		.lean()
-
-	const formatResponse = new FormatResponse(product, {
-		path: 'products/id',
-		data: {
-			title: `${product?.name} at Shelfora`,
-			products: product,
-			related,
-			isInCart,
-		},
-	})
-	formatResponse.andSend(res)
-}

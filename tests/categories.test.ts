@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { getProducts, names } from '@/tests/setup.test'
+import { getTestProducts, names } from '@/tests/setup'
 import { products } from '@/data/products.db'
 
 const Category = [
@@ -13,7 +13,7 @@ const Category = [
 
 describe('GET /products/all', () => {
 	it.each(Category)('return only %s products', async cat => {
-		const body = await getProducts(`?category=${cat}`)
+		const body = await getTestProducts(`?category=${cat}`)
 		expect(body.length).toBeGreaterThan(0)
 		const match = products.filter(product => product.category.includes(cat))
 		expect(names(body)).toEqual(names(match))
@@ -21,12 +21,12 @@ describe('GET /products/all', () => {
 
 	it('returns empty for non-existent category', async () => {
 		const rubbish = 'fuadskhbgetebwrkhebkhrfsbdf'
-		const body = await getProducts(`?category=${rubbish}`)
+		const body = await getTestProducts(`?category=${rubbish}`)
 		expect(body).toEqual([])
 	})
 	it('treats empty argument as no arguments', async () => {
-		const all = await getProducts()
-		const empty = await getProducts('?category=')
-		expect(all.length).toEqual(empty.length)
+		const allProducts = await getTestProducts()
+		const emptyCategory = await getTestProducts('?category=')
+		expect(emptyCategory).toEqual(allProducts)
 	})
 })

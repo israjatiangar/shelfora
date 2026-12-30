@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import { BASE_URL, names } from '@/tests/setup.test'
-import { products } from '@/data/products.db'
+import { BASE_URL, names } from '@/tests/setup'
+import { products as productsFromLocal } from '@/data/products.db'
+import { zodProductSchema } from '@/schema/products.schema'
 
 describe('GET /products', () => {
 	it('gets 5 categories with list of products for each', async () => {
@@ -13,20 +14,22 @@ describe('GET /products', () => {
 
 		expect(Object.entries(productsByCategory).length).toEqual(5)
 
-		const match: Record<string, Product[]> = {}
+		const localProductsByCategory: Record<string, ProductInput[]> = {}
 
-		products.forEach(product => {
-			product.category.forEach(cat => {
-				match[cat] ??= []
-				match[cat].push(product)
-			})
-		})
+		for (const product of productsFromLocal) {
+			const parsedProduct = zodProductSchema.parse(product)
+			for (const category of parsedProduct.category) {
+				localProductsByCategory[category] ??= []
+				localProductsByCategory[category].push(product)
+			}
+		}
 
-		for (let category in productsByCategory) {
-			expect(match[category]).not.toBeNil()
-			expect(names(productsByCategory[category] as ProductWithID[])).toEqual(
-				names(match[category] as Product[])
-			)
+		for (const category in productsByCategory) {
+			const testProducts = productsByCategory[category]
+			const expectProducts = localProductsByCategory[category]
+			expect(testProducts).not.toBeNil()
+			expect(expectProducts).not.toBeNil()
+			expect(names(testProducts!)).toEqual(names(expectProducts!))
 		}
 	})
 })
