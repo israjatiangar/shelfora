@@ -1,7 +1,6 @@
 import type { WithId } from 'mongodb'
 import type { Prettify } from '@/types/global'
 import z from 'zod'
-import { string } from 'zod/v3'
 
 export const zodProductSchema = z.object({
 	_id: z.string().optional(),

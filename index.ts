@@ -72,4 +72,4 @@ app.get('/', (_req, res) => {
 })
 app.get('/*wildcard', showErrorPage)
 
-await startServer()
+startServer()

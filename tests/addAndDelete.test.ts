@@ -26,6 +26,7 @@ describe('POST /admin/products/delete', () => {
 		}).lean()
 
 		expect(ProductToDelete).not.toBeNull()
+		if (!ProductToDelete) throw Error('No Product to Delete')
 
 		const request = {
 			method: 'POST',
@@ -36,7 +37,9 @@ describe('POST /admin/products/delete', () => {
 		const res: Response = await fetch(`${BASE_URL.delete}`, request)
 		expect(res.status).toBe(200)
 
-		const refetchProduct = await fetch(`${BASE_URL.id}/${ProductToDelete?._id}`)
+		const refetchProduct = await fetch(
+			`${BASE_URL.id}/${ProductToDelete?._id.toString()}`
+		)
 		expect(refetchProduct.status).toBe(404)
 	})
 })

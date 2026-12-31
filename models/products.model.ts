@@ -39,7 +39,7 @@ const productsSchema = new Schema<Prettify<Product>>(
 )
 
 productsSchema.pre('deleteOne', async function () {
-	const productId = await this.getQuery()._id
+	const productId = (await this.getQuery()._id) as string
 	if (productId) await CartModel.deleteOne({ productId: productId })
 })
 
