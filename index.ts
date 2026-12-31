@@ -71,5 +71,4 @@ app.get('/', (_req, res) => {
 	res.redirect('/products')
 })
 app.get('/*wildcard', showErrorPage)
-
 startServer()

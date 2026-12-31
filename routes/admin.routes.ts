@@ -19,6 +19,6 @@ adminRouter.use((_req, res, next) => {
 
 adminRouter.get('/products', getFilteredProducts)
 adminRouter.route('/products/add').get(getAddProducts).post(postAddProduct)
-adminRouter.post('/products/update', postUpdateProducts)
+adminRouter.use('/products/update', postUpdateProducts)
 adminRouter.post('/products/delete', deleteProduct)
 adminRouter.get('/products/:id', getProductDetails)

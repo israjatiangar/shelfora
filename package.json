@@ -9,7 +9,7 @@
 		"watch": "bun --watch index",
 		"hot": "bun --hot index.ts",
 		"typecheck": "bun check",
-		"test": "bun test tests/"
+		"test": "bun test"
 	},
 	"devDependencies": {
 		"@tailwindcss/cli": "^4.3.5",

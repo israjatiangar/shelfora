@@ -15,7 +15,7 @@ export async function deleteProduct(
 // #region AddProducts
 export function getAddProducts(_req: Request, res: Response) {
 	const edit = false
-	res.render('products/admin/form', { title: 'Add Products', edit })
+	res.render('admin/form', { title: 'Add Products', edit })
 }
 
 export async function postAddProduct(
@@ -47,7 +47,7 @@ export async function postUpdateProducts(
 
 	const jsonResponse = { message: 'product updated successfully' }
 	const pageInfo = {
-		path: 'products/admin/form',
+		path: 'admin/form',
 		data: {
 			title: `Edit ${fetchedProduct.name}`,
 			products: fetchedProduct,

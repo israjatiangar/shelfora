@@ -3,10 +3,7 @@ import { sendFormattedResponse } from '@/utils/sendFormattedResponse'
 import { CartModel } from '@/models/carts.model'
 import { getProducts } from '@/utils/getProducts'
 
-export async function getUserHome(
-	_req: Request<never, never, never, never>,
-	res: Response
-) {
+export async function getUserHome(_req: Request, res: Response) {
 	// Use MongoDB aggregation to unwind categories and group products by category
 	const productsByCategory = await getProducts.byCategory()
 	const pageInfo = {

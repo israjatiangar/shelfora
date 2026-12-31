@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'bun:test'
 import { products } from '@/data/products.db'
 import { getTestProducts, names } from '@/tests/setup'
+import { zodProductSchema } from '@/schema/products.schema'
 
 async function expectedProducts(
 	query: string,
 	filterLogic: (product: { price: number }) => boolean
 ) {
-	const match = products.filter(filterLogic)
-	expect(match.length).toBeGreaterThan(0)
-	expect(match.length).toBeLessThan(products.length)
+	const expected = products
+		.map(val => zodProductSchema.parse(val))
+		.filter(filterLogic)
+	expect(expected.length).toBeGreaterThan(0)
+	expect(expected.length).toBeLessThan(products.length)
 
 	const body = await getTestProducts(query)
-	expect(names(body)).toEqual(names(match))
+	expect(names(body)).toEqual(names(expected))
 }
 
 describe('GET /products/all', () => {
