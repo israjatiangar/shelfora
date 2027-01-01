@@ -6,8 +6,9 @@ import { ProductsModel } from '@/models/products.model'
 import { zodProductSchema } from '@/schema/products.schema'
 
 const start = performance.now()
-
-if (!process.env.MONGODB_URI?.endsWith('_test'))
+const usingMongoTestDb = process.env.MONGODB_URL?.endsWith('_test')
+const usingRedisTestDb = process.env.REDIS_URL?.endsWith('/15')
+if (!usingMongoTestDb && !usingRedisTestDb)
 	throw new Error("Can't Run tests on a non-test Database")
 
 let server: ReturnType<typeof app.listen>
@@ -21,6 +22,7 @@ export const BASE_URL = {
 } as const
 
 beforeAll(async () => {
+	redis.flushall()
 	const parsedProducts = products.map(product =>
 		zodProductSchema.parse(product)
 	)
