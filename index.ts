@@ -11,25 +11,23 @@ import { authRouter } from '@/routes/auth.routes'
 import { cartRouter } from '@/routes/cart.routes'
 
 const PORT: number = 3000
-const uri = process.env.MONGODB_URI
+const mongoUrl = process.env.MONGODB_URL
+if (mongoUrl === undefined) {
+	throw Error('MONGODB_URI is not set')
+}
 const sessionOption = {
 	secret: 'loggedIn',
 	resave: false,
 	saveUninitialized: true,
 	store: new MongoStore({
-		mongoUrl: uri,
+		mongoUrl: mongoUrl,
 		collectionName: 'Session',
 	}),
 }
 
 export async function startServer() {
-	if (uri === undefined) {
-		console.error('MONGODB_URI is not set')
-		process.exit(1)
-	}
-
 	const [, connectionError] = await asyncTryCatch(
-		async () => await mongoose.connect(uri)
+		async () => await mongoose.connect(mongoUrl!)
 	)
 
 	if (connectionError !== null) {
@@ -53,6 +51,8 @@ function showErrorPage(
 	res.status(404).render('error')
 }
 
+startServer()
+
 export const app: Express = express()
 app.use(session(sessionOption))
 app.use(setLoginStatus)
@@ -71,4 +71,3 @@ app.get('/', (_req, res) => {
 	res.redirect('/products')
 })
 app.get('/*wildcard', showErrorPage)
-startServer()

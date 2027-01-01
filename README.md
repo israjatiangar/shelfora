@@ -11,6 +11,8 @@ testing.
   on the request.
 - Product querying: Filtering endpoints for category, stock status (`inStock`),
   and price ranges.
+- Redis caching: Product query results are cached for 10 minutes to speed up
+  responses and reduce database load.
 - Automated tests: Route and query tests (`categories.test.ts`,
   `inStock.test.ts`, `priceQuery.test.ts`).
 
@@ -19,6 +21,7 @@ testing.
 - Node + Express: REST API routing, middleware, and content negotiation
   (HTML/JSON)
 - MongoDB: Product data via the official driver
+- Redis: A Database for caching and serving data quickly in a fast-paced world
 - EJS: Server-rendered HTML views
 - Bun: Dev/test runtime used to execute TypeScript, install packages, and run
   tests

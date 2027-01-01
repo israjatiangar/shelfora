@@ -1,4 +1,6 @@
 import type { Request, Response } from 'express'
+
+import { redis } from 'bun'
 import { sendFormattedResponse } from '@/utils/sendFormattedResponse'
 import { ProductsModel } from '@/models/products.model'
 import { zodProductSchema } from '@/schema/products.schema'
@@ -8,6 +10,7 @@ export async function deleteProduct(
 	res: Response<{ message: string }>
 ) {
 	const id = req.body.id
+	redis.del(`products:id_${id}`)
 	await ProductsModel.deleteOne({ _id: id })
 	res.redirect('/admin/products')
 }
